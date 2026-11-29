@@ -25,7 +25,7 @@ jobs:
         run: |
           set -euo pipefail
 
-          ZIP_FILE="DimensionMod-The-Solar-src-lunar-portals.zip"
+          ZIP_FILE="Itemplus-The-solar%20%281%29.zip"
 
           if [ ! -f "$ZIP_FILE" ]; then
             echo "ERROR: $ZIP_FILE not found"
