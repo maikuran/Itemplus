@@ -1,1 +1,11 @@
-{"type":"minecraft:crafting_shapeless","category":"misc","ingredients":["thesolar:selenite_block"],"result":{"id":"thesolar:selenite_ingot","count":9}}
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "thesolar:selenite_block"
+  ],
+  "result": {
+    "id": "thesolar:selenite_ingot",
+    "count": 9
+  }
+}

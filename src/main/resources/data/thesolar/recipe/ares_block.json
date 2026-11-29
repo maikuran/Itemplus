@@ -1,1 +1,16 @@
-{"type":"minecraft:crafting_shaped","category":"building","pattern":["III","III","III"],"key":{"I":"thesolar:ares_ingot"},"result":{"id":"thesolar:ares_block","count":1}}
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "III",
+    "III",
+    "III"
+  ],
+  "key": {
+    "I": "thesolar:ares_ingot"
+  },
+  "result": {
+    "id": "thesolar:ares_block",
+    "count": 1
+  }
+}

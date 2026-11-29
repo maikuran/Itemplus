@@ -1,1 +1,11 @@
-{"type":"minecraft:crafting_shapeless","category":"misc","ingredients":["thesolar:lunarium_block"],"result":{"id":"thesolar:lunarium_ingot","count":9}}
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "thesolar:lunarium_block"
+  ],
+  "result": {
+    "id": "thesolar:lunarium_ingot",
+    "count": 9
+  }
+}

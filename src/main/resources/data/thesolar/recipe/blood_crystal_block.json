@@ -1,1 +1,16 @@
-{"type":"minecraft:crafting_shaped","category":"building","pattern":["III","III","III"],"key":{"I":"thesolar:blood_crystal_ingot"},"result":{"id":"thesolar:blood_crystal_block","count":1}}
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "III",
+    "III",
+    "III"
+  ],
+  "key": {
+    "I": "thesolar:blood_crystal_ingot"
+  },
+  "result": {
+    "id": "thesolar:blood_crystal_block",
+    "count": 1
+  }
+}
