@@ -4,7 +4,7 @@ name: Unzip The Solar and Commit
 on:
   workflow_dispatch:
   push:
-    branches: 
+    branches:
       - The-solar
 
 permissions:
@@ -32,15 +32,19 @@ jobs:
             exit 1
           fi
 
-          unzip -o "$ZIP_FILE" -d extracted_solar
+          mkdir -p extracted_solar
+          unzip -oq "$ZIP_FILE" -d extracted_solar
 
-          if [ ! -d extracted_solar/src ]; then
-            echo "ERROR: ZIP does not contain src/"
+          SOURCE_DIR="extracted_solar/Itemplus-The-solar/fabric/src"
+
+          if [ ! -d "$SOURCE_DIR" ]; then
+            echo "ERROR: fabric/src/ not found in ZIP"
+            find extracted_solar -maxdepth 5 -type d
             exit 1
           fi
 
-          mkdir -p src
-          cp -a extracted_solar/src/. src/
+          mkdir -p fabric/src
+          cp -a "$SOURCE_DIR/." fabric/src/
 
           rm -rf extracted_solar
 
@@ -52,7 +56,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add src/
+          git add fabric/src/
 
           if git diff --cached --quiet; then
             echo "No source changes to commit."
