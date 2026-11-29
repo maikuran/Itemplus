@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.sakalti.thesolar.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "RangedAttributeLimitMixin",
+    "CombatRulesLimitMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

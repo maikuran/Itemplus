@@ -1,7 +1,7 @@
 {
   "type": "minecraft:smelting",
   "category": "misc",
-  "ingredient": "thesolar:ferrite_ore",
+  "ingredient": "thesolar:ferrite_raw",
   "result": {
     "id": "thesolar:ferrite_ingot"
   },

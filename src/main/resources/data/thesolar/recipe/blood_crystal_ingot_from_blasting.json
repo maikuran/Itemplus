@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": "thesolar:blood_crystal",
+  "result": {
+    "id": "thesolar:blood_crystal_ingot"
+  },
+  "experience": 1.0,
+  "cookingtime": 120
+}

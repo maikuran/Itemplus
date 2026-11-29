@@ -137,9 +137,9 @@ public final class DimensionMod implements ModInitializer {
     public static final Item SELENITE = registerItem("selenite");
     public static final Item LUNARIUM_INGOT = registerItem("lunarium_ingot");
     public static final Item STAR_DUST = registerItem("star_dust");
-    public static final Item FERRITE_INGOT = registerItem("ferrite_ingot");
+    public static Item FERRITE_INGOT;
     public static final Item BLOOD_CRYSTAL = registerItem("blood_crystal");
-    public static final Item ARES_INGOT = registerItem("ares_ingot");
+    public static Item ARES_INGOT;
     public static final Item ANCIENT_MARTIAN_GEAR =
             registerItem("ancient_martian_gear");
 
@@ -147,9 +147,8 @@ public final class DimensionMod implements ModInitializer {
             registerItem("moonlight_blade",
                     new Item.Properties().durability(900));
 
-    public static final Item ARES_GREATSWORD =
-            registerItem("ares_greatsword",
-                    new Item.Properties().durability(1500));
+    public static Item ARES_GREATSWORD;
+    public static Item SERENE_GREATSWORD;
 
     public static final Item LUNAR_SEAL = registerItem("lunar_seal");
     public static final Item MARTIAN_SIGIL = registerItem("martian_sigil");
@@ -304,6 +303,12 @@ public final class DimensionMod implements ModInitializer {
         com.sakalti.thesolar.entity.ModEntities.initialize();
 
         SolarMaterials.registerAll();
+        FERRITE_INGOT = itemById("ferrite_ingot");
+        ARES_INGOT = itemById("ares_ingot");
+        ARES_GREATSWORD = registerItem("ares_greatsword", new Item.Properties()
+                .sword(SolarMaterials.ARES_TOOL, 10.0F, -3.2F).durability(2400));
+        SERENE_GREATSWORD = registerItem("serene_greatsword", new Item.Properties()
+                .sword(SolarMaterials.LUNARIUM_TOOL, 8.0F, -2.8F).durability(2100));
         LunarGearAbilities.register();
         SolarOreWorldgen.register();
 
@@ -327,14 +332,10 @@ public final class DimensionMod implements ModInitializer {
                 CreativeModeTabs.INGREDIENTS
         ).register(entries -> {
             entries.accept(SELENITE);
-            entries.accept(LUNARIUM_INGOT);
             entries.accept(STAR_DUST);
-            entries.accept(FERRITE_INGOT);
             entries.accept(BLOOD_CRYSTAL);
-            entries.accept(ARES_INGOT);
             entries.accept(ANCIENT_MARTIAN_GEAR);
             entries.accept(MOONLIGHT_BLADE);
-            entries.accept(ARES_GREATSWORD);
             entries.accept(LUNAR_SEAL);
             entries.accept(MARTIAN_SIGIL);
 
@@ -347,23 +348,23 @@ public final class DimensionMod implements ModInitializer {
 
         CreativeModeTabEvents.modifyOutputEvent(
                 CreativeModeTabs.COMBAT
-        ).register(SolarMaterials::addCombat);
+        ).register(entries -> {
+            SolarMaterials.addCombat(entries);
+            entries.accept(MOONLIGHT_BLADE);
+            entries.accept(ARES_GREATSWORD);
+            entries.accept(SERENE_GREATSWORD);
+        });
 
         CreativeModeTabEvents.modifyOutputEvent(
                 CreativeModeTabs.BUILDING_BLOCKS
         ).register(entries -> {
             entries.accept(MOONSTONE);
             entries.accept(MOON_DUST);
-            entries.accept(SELENITE_ORE);
-            entries.accept(LUNARIUM_ORE);
             entries.accept(ANCIENT_LUNAR_BRICKS);
             entries.accept(MOON_CRYSTAL);
             entries.accept(LUNAR_BOSS_ALTAR);
             entries.accept(MARTIAN_ROCK);
             entries.accept(MARTIAN_SAND);
-            entries.accept(FERRITE_ORE);
-            entries.accept(BLOOD_CRYSTAL_ORE);
-            entries.accept(ARES_ORE);
             entries.accept(ANCIENT_MARTIAN_BRICKS);
             entries.accept(MARTIAN_CORE);
             entries.accept(MARTIAN_BOSS_ALTAR);

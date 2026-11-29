@@ -9,11 +9,13 @@ public final class MartianScoutEntity extends SolarHostileEntity {
 
     public MartianScoutEntity(EntityType<? extends SolarHostileEntity> type, Level level) { super(type, level); }
 
+    @Override protected boolean usesRangedCombat() { return true; }
+
     @Override protected void tickSpecialAbility() {
         LivingEntity target = combatTarget();
         if (--plasmaShotCooldown <= 0) {
             if (target != null && distanceToSqr(target) <= 20.0 * 20.0) {
-                hurtTarget(target, 6.0f, 0.22, 0.12);
+                fireShot(ModEntities.SCOUT_SHOT, target, 6.0, 1.75F, 0.5F);
             }
             plasmaShotCooldown = 85;
         }

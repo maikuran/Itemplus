@@ -1,7 +1,10 @@
 {
   "replace": false,
   "values": [
+    "thesolar:ares_pickaxe",
+    "thesolar:blood_crystal_pickaxe",
     "thesolar:cobalt_pickaxe",
+    "thesolar:ferrite_pickaxe",
     "thesolar:hellphyros_remnantius_forgotina_pickaxe",
     "thesolar:jade_pickaxe",
     "thesolar:krillul_pickaxe",

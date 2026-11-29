@@ -1,4 +1,1 @@
-{
-  "type":"minecraft:block",
-  "pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name":"thesolar:krillul_block"}]}]
-}
+{"type":"minecraft:block","pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name":"thesolar:krillul_block"}],"condition":{"type":"minecraft:survives_explosion"}}]}

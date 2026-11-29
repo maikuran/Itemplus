@@ -1,4 +1,1 @@
-{
-  "type":"minecraft:block",
-  "pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name":"thesolar:hellphyros_remnantius_forgotina_block"}]}]
-}
+{"type":"minecraft:block","pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name":"thesolar:hellphyros_remnantius_forgotina_block"}],"condition":{"type":"minecraft:survives_explosion"}}]}

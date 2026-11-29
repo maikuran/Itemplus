@@ -54,7 +54,7 @@ public class SolarHostileEntity extends PathfinderMob {
     public static AttributeSupplier.Builder createAttributes(double health, double speed, double damage, double range) {
         return PathfinderMob.createMobAttributes()
                 .add(Attributes.MAX_HEALTH, health)
-                .add(Attributes.MOVEMENT_SPEED, speed)
+                .add(Attributes.MOVEMENT_SPEED, speed * 0.72)
                 .add(Attributes.ATTACK_DAMAGE, damage)
                 .add(Attributes.FOLLOW_RANGE, range)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.15);
@@ -63,7 +63,7 @@ public class SolarHostileEntity extends PathfinderMob {
     @Override
     protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
-        goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.15, false));
+        if (!usesRangedCombat()) goalSelector.addGoal(2, new MeleeAttackGoal(this, 0.88, false));
         goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 0.8));
         goalSelector.addGoal(7, new RandomLookAroundGoal(this));
         targetSelector.addGoal(1, new HurtByTargetGoal(this));
@@ -85,7 +85,7 @@ public class SolarHostileEntity extends PathfinderMob {
             phaseTwo = true;
             if (getAttribute(Attributes.MOVEMENT_SPEED) != null) {
                 getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(
-                        getAttribute(Attributes.MOVEMENT_SPEED).getBaseValue() * 1.32);
+                        getAttribute(Attributes.MOVEMENT_SPEED).getBaseValue() * 1.16);
             }
             if (getAttribute(Attributes.ATTACK_DAMAGE) != null) {
                 getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(
@@ -136,6 +136,8 @@ public class SolarHostileEntity extends PathfinderMob {
         return entityData.get(ATTACK_TICKS);
     }
 
+    protected boolean usesRangedCombat() { return false; }
+
     /** Server-side hook for species and boss-specific combat behaviour. */
     protected void tickSpecialAbility() {}
 
@@ -156,6 +158,18 @@ public class SolarHostileEntity extends PathfinderMob {
         return hurt;
     }
 
+    protected void fireShot(EntityType<? extends SolarShotProjectile> projectileType, LivingEntity target,
+                            double damage, float velocity, float inaccuracy) {
+        if (target == null || !target.isAlive() || level().isClientSide()) return;
+        SolarShotProjectile shot = new SolarShotProjectile(projectileType, level());
+        shot.setOwner(this);
+        shot.setPos(getX(), getEyeY() - 0.12, getZ());
+        shot.setBaseDamage(damage);
+        shot.shoot(target.getX() - getX(), target.getEyeY() - shot.getY(),
+                target.getZ() - getZ(), velocity, inaccuracy);
+        level().addFreshEntity(shot);
+    }
+
     protected void pulseNearbyPlayers(double radius, float damage, double knockback, double lift) {
         for (Player player : level().getEntitiesOfClass(Player.class,
                 getBoundingBox().inflate(radius), Player::isAlive)) {
@@ -169,8 +183,8 @@ public class SolarHostileEntity extends PathfinderMob {
         double dz = target.getZ() - getZ();
         double length = Math.sqrt(dx * dx + dz * dz);
         if (length > 0.001) {
-            setDeltaMovement(getDeltaMovement().add(dx / length * horizontalPower,
-                    verticalPower, dz / length * horizontalPower));
+            setDeltaMovement(getDeltaMovement().add(dx / length * horizontalPower * 0.72,
+                    verticalPower * 0.82, dz / length * horizontalPower * 0.72));
         }
     }
 

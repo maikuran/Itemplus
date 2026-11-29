@@ -1,12 +1,17 @@
 {
   "replace": false,
   "values": [
+    "thesolar:ares_greatsword",
+    "thesolar:ares_sword",
+    "thesolar:blood_crystal_sword",
     "thesolar:cobalt_sword",
+    "thesolar:ferrite_sword",
     "thesolar:hellphyros_remnantius_forgotina_sword",
     "thesolar:jade_sword",
     "thesolar:krillul_sword",
     "thesolar:limonite_sword",
     "thesolar:ruby_sword",
+    "thesolar:serene_greatsword",
     "thesolar:sitherian_sword"
   ]
 }

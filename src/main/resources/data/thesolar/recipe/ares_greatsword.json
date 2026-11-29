@@ -1,16 +1,1 @@
-{
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    " A ",
-    " A ",
-    " S "
-  ],
-  "key": {
-    "A": "thesolar:ares_ingot",
-    "S": "minecraft:stick"
-  },
-  "result": {
-    "id": "thesolar:ares_greatsword",
-    "count": 1
-  }
-}
+{"type":"minecraft:crafting_shaped","category":"equipment","pattern":[" A ","AAA"," S "],"key":{"A":"thesolar:ares_ingot","S":"minecraft:blaze_rod"},"result":{"id":"thesolar:ares_greatsword","count":1}}

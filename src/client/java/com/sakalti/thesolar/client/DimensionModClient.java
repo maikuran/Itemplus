@@ -3,12 +3,19 @@ package com.sakalti.thesolar.client;
 import com.sakalti.thesolar.entity.ModEntities;
 import net.fabricmc.api.ClientModInitializer;
 import net.minecraft.client.renderer.entity.EntityRenderers;
+import com.sakalti.thesolar.entity.SolarShotProjectile;
 
 public final class DimensionModClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         SolarMobLayers.register();
         SolarQuestKeybinds.register();
+        EntityRenderers.register(ModEntities.ASTRAL_SHOT, SolarShotRenderer::new);
+        EntityRenderers.register(ModEntities.SENTINEL_SHOT, SolarShotRenderer::new);
+        EntityRenderers.register(ModEntities.SCOUT_SHOT, SolarShotRenderer::new);
+        EntityRenderers.register(ModEntities.CRIMSON_SHOT, SolarShotRenderer::new);
+        EntityRenderers.register(ModEntities.SELENE_SHOT, SolarShotRenderer::new);
+        EntityRenderers.register(ModEntities.ARES_SHOT, SolarShotRenderer::new);
         EntityRenderers.register(ModEntities.LUNAR_CRAWLER, c -> new SolarMobRenderer(c, "lunar_crawler", .45f));
         EntityRenderers.register(ModEntities.MOON_STALKER, c -> new SolarMobRenderer(c, "moon_stalker", .5f));
         EntityRenderers.register(ModEntities.CRYSTAL_GOLEM, c -> new SolarMobRenderer(c, "crystal_golem", .8f));

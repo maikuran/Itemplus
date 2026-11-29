@@ -1,7 +1,7 @@
 {
   "type": "minecraft:blasting",
   "category": "misc",
-  "ingredient": "thesolar:blood_crystal_ore",
+  "ingredient": "thesolar:blood_crystal_raw",
   "result": {
     "id": "thesolar:blood_crystal"
   },

@@ -5,20 +5,22 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 
 public final class AresSoldierEntity extends SolarHostileEntity {
-    private int shieldRushCooldown = 88;
+    private int spearShotCooldown = 96;
 
-    public AresSoldierEntity(EntityType<? extends SolarHostileEntity> type, Level level) { super(type, level); }
+    public AresSoldierEntity(EntityType<? extends SolarHostileEntity> type, Level level) {
+        super(type, level);
+    }
 
-    @Override protected void tickSpecialAbility() {
+    @Override protected boolean usesRangedCombat() { return true; }
+
+    @Override
+    protected void tickSpecialAbility() {
         LivingEntity target = combatTarget();
-        if (--shieldRushCooldown <= 0) {
-            if (target != null && distanceToSqr(target) > 3.0 * 3.0 && distanceToSqr(target) <= 9.0 * 9.0) {
-                leapToward(target, 0.40, 0.12);
+        if (--spearShotCooldown <= 0) {
+            if (target != null && distanceToSqr(target) <= 22.0 * 22.0) {
+                fireShot(ModEntities.ARES_SHOT, target, 8.0, 1.6F, 1.2F);
             }
-            if (target != null && distanceToSqr(target) <= 4.5 * 4.5) {
-                hurtTarget(target, 5.0f, 0.72, 0.22);
-            }
-            shieldRushCooldown = 98;
+            spearShotCooldown = 105;
         }
     }
 }

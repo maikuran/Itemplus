@@ -23,7 +23,7 @@ public final class SeleneEntity extends SolarHostileEntity {
 
         if (moonbeamWindup > 0) {
             if (--moonbeamWindup == 0 && distanceToSqr(target) <= 28.0 * 28.0) {
-                hurtTarget(target, isInSecondPhase() ? 14.0f : 9.0f, 0.42, 0.28);
+                fireShot(ModEntities.SELENE_SHOT, target, isInSecondPhase() ? 14.0 : 9.0, 1.65F, 0.35F);
             }
         } else if (--moonbeamCooldown <= 0) {
             moonbeamWindup = 26;

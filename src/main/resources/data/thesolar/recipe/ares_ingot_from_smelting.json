@@ -1,10 +1,10 @@
 {
   "type": "minecraft:smelting",
   "category": "misc",
-  "ingredient": "thesolar:ares_ore",
+  "ingredient": "thesolar:ares_raw",
   "result": {
     "id": "thesolar:ares_ingot"
   },
-  "experience": 1.5,
-  "cookingtime": 300
+  "experience": 1.0,
+  "cookingtime": 240
 }

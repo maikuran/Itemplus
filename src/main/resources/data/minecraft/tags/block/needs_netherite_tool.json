@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "thesolar:hellphyros_remnantius_forgotina_ore"
+    "thesolar:krillul_ore",
+    "thesolar:lunarium_ore",
+    "thesolar:hellphyros_remnantius_forgotina_ore",
+    "thesolar:ares_ore"
   ]
 }

@@ -1,7 +1,10 @@
 {
   "replace": false,
   "values": [
+    "thesolar:ares_hoe",
+    "thesolar:blood_crystal_hoe",
     "thesolar:cobalt_hoe",
+    "thesolar:ferrite_hoe",
     "thesolar:hellphyros_remnantius_forgotina_hoe",
     "thesolar:jade_hoe",
     "thesolar:krillul_hoe",

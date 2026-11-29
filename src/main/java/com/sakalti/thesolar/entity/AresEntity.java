@@ -33,8 +33,7 @@ public final class AresEntity extends SolarHostileEntity {
             if (--spearWindup == 0) {
                 double distance = distanceToSqr(target);
                 if (distance >= 5.0 * 5.0 && distance <= 29.0 * 29.0) {
-                    hurtTarget(target, isInSecondPhase() ? 15.0f : 10.0f, 0.72, 0.34);
-                    target.igniteForSeconds(isInSecondPhase() ? 6.0F : 4.0F);
+                    fireShot(ModEntities.ARES_SHOT, target, isInSecondPhase() ? 15.0 : 10.0, 1.85F, 0.25F);
                 }
             }
         } else if (--spearCooldown <= 0) {

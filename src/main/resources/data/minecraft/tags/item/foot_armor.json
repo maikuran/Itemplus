@@ -1,7 +1,10 @@
 {
   "replace": false,
   "values": [
+    "thesolar:ares_boots",
+    "thesolar:blood_crystal_boots",
     "thesolar:cobalt_boots",
+    "thesolar:ferrite_boots",
     "thesolar:hellphyros_remnantius_forgotina_boots",
     "thesolar:jade_boots",
     "thesolar:krillul_boots",

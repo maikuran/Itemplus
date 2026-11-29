@@ -1,7 +1,10 @@
 {
   "replace": false,
   "values": [
+    "thesolar:ares_axe",
+    "thesolar:blood_crystal_axe",
     "thesolar:cobalt_axe",
+    "thesolar:ferrite_axe",
     "thesolar:hellphyros_remnantius_forgotina_axe",
     "thesolar:jade_axe",
     "thesolar:krillul_axe",

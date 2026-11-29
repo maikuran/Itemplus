@@ -1,11 +1,1 @@
-{
-  "type": "minecraft:crafting_shapeless",
-  "category": "misc",
-  "ingredients": [
-    "thesolar:cobalt_block"
-  ],
-  "result": {
-    "id": "thesolar:cobalt_ingot",
-    "count": 9
-  }
-}
+{"type":"minecraft:crafting_shapeless","category":"misc","ingredients":["thesolar:cobalt_block"],"result":{"id":"thesolar:cobalt_ingot","count":9}}

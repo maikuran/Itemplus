@@ -1,7 +1,10 @@
 {
   "replace": false,
   "values": [
+    "thesolar:ares_shovel",
+    "thesolar:blood_crystal_shovel",
     "thesolar:cobalt_shovel",
+    "thesolar:ferrite_shovel",
     "thesolar:hellphyros_remnantius_forgotina_shovel",
     "thesolar:jade_shovel",
     "thesolar:krillul_shovel",

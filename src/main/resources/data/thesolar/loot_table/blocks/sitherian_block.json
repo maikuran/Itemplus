@@ -1,4 +1,1 @@
-{
-  "type":"minecraft:block",
-  "pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name":"thesolar:sitherian_block"}]}]
-}
+{"type":"minecraft:block","pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name":"thesolar:sitherian_block"}],"condition":{"type":"minecraft:survives_explosion"}}]}

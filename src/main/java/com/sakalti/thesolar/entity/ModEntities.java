@@ -50,5 +50,19 @@ public final class ModEntities {
     public static final EntityType<BloodWyrmEntity> BLOOD_WYRM = register("blood_wyrm", BloodWyrmEntity::new, 2.2f, 1.4f, 78, 260, .26, 22, 42);
     public static final EntityType<AresEntity> ARES = register("ares", AresEntity::new, 1.5f, 3.0f, 80, 2200, .33, 30, 64);
 
+    private static EntityType<SolarShotProjectile> registerShot(String id) {
+        ResourceKey<EntityType<?>> key = key(id);
+        return Registry.register(BuiltInRegistries.ENTITY_TYPE, key,
+                EntityType.Builder.<SolarShotProjectile>of(SolarShotProjectile::new, MobCategory.MISC)
+                        .sized(0.35F, 0.35F).clientTrackingRange(8).updateInterval(1).build(key));
+    }
+
+    public static final EntityType<SolarShotProjectile> ASTRAL_SHOT = registerShot("astral_shot");
+    public static final EntityType<SolarShotProjectile> SENTINEL_SHOT = registerShot("sentinel_shot");
+    public static final EntityType<SolarShotProjectile> SCOUT_SHOT = registerShot("scout_shot");
+    public static final EntityType<SolarShotProjectile> CRIMSON_SHOT = registerShot("crimson_shot");
+    public static final EntityType<SolarShotProjectile> SELENE_SHOT = registerShot("selene_shot");
+    public static final EntityType<SolarShotProjectile> ARES_SHOT = registerShot("ares_shot");
+
     public static void initialize() {}
 }

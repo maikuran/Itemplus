@@ -9,11 +9,13 @@ public final class AstralWispEntity extends SolarHostileEntity {
 
     public AstralWispEntity(EntityType<? extends SolarHostileEntity> type, Level level) { super(type, level); }
 
+    @Override protected boolean usesRangedCombat() { return true; }
+
     @Override protected void tickSpecialAbility() {
         LivingEntity target = combatTarget();
         if (--starBoltCooldown <= 0) {
             if (target != null && distanceToSqr(target) <= 18.0 * 18.0) {
-                hurtTarget(target, 5.5f, 0.18, 0.20);
+                fireShot(ModEntities.ASTRAL_SHOT, target, 5.5, 1.55F, 1.0F);
             }
             starBoltCooldown = 100;
         }

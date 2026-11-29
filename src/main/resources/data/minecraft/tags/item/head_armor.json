@@ -1,7 +1,10 @@
 {
   "replace": false,
   "values": [
+    "thesolar:ares_helmet",
+    "thesolar:blood_crystal_helmet",
     "thesolar:cobalt_helmet",
+    "thesolar:ferrite_helmet",
     "thesolar:hellphyros_remnantius_forgotina_helmet",
     "thesolar:jade_helmet",
     "thesolar:krillul_helmet",
