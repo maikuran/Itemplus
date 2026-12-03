@@ -25,6 +25,7 @@ public class ModItems {
     public static final Item PHOSPHORUS = new Item(new Item.Settings().group(ModTabs.VOLCANOS_TAB));
 
     public static final Item OVERSHOT = new Overshot(new Item.Settings().group(ModTabs.STARTER_AND_KRUZIVILIM_TAB));
+    public static final Item IGNITER = new Igniter(new Item.Settings().group(ModTabs.STARTER_AND_KRUZIVILIM_TAB));
     public static final Item FIGHTER = new Fighter(new Item.Settings().group(ModTabs.STARTER_AND_KRUZIVILIM_TAB));
     public static final Item DANSITE_BOW = new DansiteBowItem(new Item.Settings().group(ModTabs.STARTER_AND_KRUZIVILIM_TAB));
     public static final Item VOLCANIC_BOW = new VolcanicBow(new Item.Settings().group(ModTabs.VOLCANOS_TAB));
@@ -142,6 +143,7 @@ public class ModItems {
         registerItem("sulfur_ingot", SULFUR_INGOT);
         registerItem("cryo_cannon", CRYO_CANNON);
         registerItem("fighter", FIGHTER);
+        registerItem("igniter", IGNITER);
         registerItem("volc_shot", VOLC_SHOT);
         registerItem("cryoshot", CRYOSHOT);
         registerItem("sulfur_rifle", SULFUR_RIFLE);
