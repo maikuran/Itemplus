@@ -8,6 +8,7 @@ import com.sakalti.sakaplus.effect.*;
 
 public class ModEffects {
     public static final StatusEffect LIGHT_BLOCK = new LightBlockEffect();
+    public static final StatusEffect IGNITE = new IgniteEffect();
     public static final StatusEffect PARALYZE = new ParalyzeEffect();
     public static final StatusEffect MUDO = new MudoStatusEffect();
     public static final StatusEffect ADAPT = new AdaptEffect();
@@ -91,5 +92,6 @@ public class ModEffects {
         Registry.register(Registry.STATUS_EFFECT, new Identifier("sakaplus", "paralyze"), PARALYZE);
         Registry.register(Registry.STATUS_EFFECT, new Identifier("sakaplus", "adapt"), ADAPT);
         Registry.register(Registry.STATUS_EFFECT, new Identifier("sakaplus", "mudo"), MUDO);
+        Registry.register(Registry.STATUS_EFFECT, new Identifier("sakaplus", "ignite"), IGNITE);
     }
 }
