@@ -29,7 +29,7 @@
         "maxCount": 4
       },
       {
-        "type": "minecraft:chicken",
+        "type": "sakaplus:kur_brute",
         "weight": 10,
         "minCount": 2,
         "maxCount": 4
