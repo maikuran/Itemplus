@@ -82,6 +82,9 @@ public class ModEntities333 {
 
     public static final EntityType<SavannuEntity> SAVANNU =
             registerEntity("savannu", SpawnGroup.MONSTER, SavannuEntity::new, 2.0F, 1.0F, 64, 3);
+    public static final EntityType<EmbereEntity> EMBERE =
+            registerEntity("embere", SpawnGroup.MONSTER, EmbereEntity::new, 0.8F, 1.2F, 64, 3);
+
 
     public static final EntityType<CryowarriorEntity> CRYOWARRIOR =
             registerEntity("cryowarrior", SpawnGroup.MONSTER, CryowarriorEntity::new, 0.8F, 2.0F, 64, 3);
@@ -178,6 +181,8 @@ public class ModEntities333 {
 
     public static final Item NYANKO_SPAWN_EGG =
             registerSpawnEgg("nyanko_spawn_egg", NYANKO, 0xFFFFCC, 0xFF66CC, ModTabs.STARTER_AND_KRUZIVILIM_TAB);
+    public static final Item EMBERE_SPAWN_EGG =
+            registerSpawnEgg("embere_spawn_egg", EMBERE, 0xFF0000, 0xFF66CC, ModTabs.STARTER_AND_KRUZIVILIM_TAB);
 
     public static final Item BATTLE_NYANKO_SPAWN_EGG =
             registerSpawnEgg("battle_nyanko_spawn_egg", BATTLE_NYANKO, 0xFFFFCC, 0x999999, ModTabs.STARTER_AND_KRUZIVILIM_TAB);
@@ -261,6 +266,7 @@ public class ModEntities333 {
         registerAttributes(NYANKO, NyankoEntity.createAttributes());
         registerAttributes(BATTLE_NYANKO, BattleNyankoEntity.createAttributes());
         registerAttributes(SHYRON, ShyronEntity.createAttributes());
+        registerAttributes(EMBERE, EmbereEntity.createAttributes());
         registerAttributes(XXENA, XxenaEntity.createAttributes());
         registerAttributes(QUARTZEH, QuartzehEntity.createAttributes());
         registerAttributes(PHOSPHORAN, PhosphoranEntity.createAttributes());
@@ -295,6 +301,12 @@ public class ModEntities333 {
                 BiomeSelectors.includeByKey(BiomeKeys.CRIMSON_FOREST),
                 SpawnGroup.MONSTER,
                 8, 1, 2
+        );
+        registerNaturalSpawn(
+                EMBERE,
+                BiomeSelectors.includeByKey(BiomeKeys.NETHER_WASTES),
+                SpawnGroup.MONSTER,
+                35, 1, 2
         );
 
         // Overworld全体
