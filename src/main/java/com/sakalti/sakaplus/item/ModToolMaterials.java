@@ -14,10 +14,10 @@ public enum ModToolMaterials implements ToolMaterial {
     SULFUR(4, 1171, 19.0F, 16.0F, 10,
             () -> Ingredient.ofItems(ModItems.SULFUR_INGOT)),
 
-    DANDELITE(3, 400, 6.5F, 6.5F, 12,
+    DANDELITE(3, 400, 5.5F, 5.5F, 12,
             () -> Ingredient.ofItems(ModItems.DANDELITE_INGOT)),
 
-    ROSITE(4, 1125, 7.5F, 7.5F, 18,
+    ROSITE(4, 1125, 6.5F, 6.5F, 18,
             () -> Ingredient.ofItems(ModItems.ROSITE_INGOT));
 
     private final int miningLevel;
