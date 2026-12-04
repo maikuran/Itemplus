@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - The-solar
+      - main3
 jobs:
   build:
     runs-on: ubuntu-latest
