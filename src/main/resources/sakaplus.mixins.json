@@ -18,9 +18,8 @@
   ],
   "client": [
     "ClientPlayerInteractionManagerMixin",
-    "FighterZoomMixin",
+    "SniperZoomMixin",
     "InGameHudMixin",
-    "KruziRifleZoomMixin",
     "GameRendererMixin"
   ],
   "injectors": {
