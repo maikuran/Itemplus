@@ -95,23 +95,26 @@ public class CryoPulse extends Gun {
 
                     server.execute(() -> {
 
-                        ItemStack main = player.getMainHandStack();
-
-                        ItemStack off = player.getOffHandStack();
-
-                        ItemStack rifle = ItemStack.EMPTY;
-
-                        if (main.getItem() instanceof CryoPulse) {
-                            rifle = main;
-                        } else if (off.getItem() instanceof CryoPulse) {
-                            rifle = off;
-                        }
-
-                        if (rifle.isEmpty()) {
+                        if (player.isRemoved() || !player.isAlive()) {
                             return;
                         }
 
-                        reload(player, rifle);
+                        ItemStack main = player.getMainHandStack();
+                        ItemStack off = player.getOffHandStack();
+
+                        ItemStack weapon = ItemStack.EMPTY;
+
+                        if (main.getItem() instanceof CryoPulse) {
+                            weapon = main;
+                        } else if (off.getItem() instanceof CryoPulse) {
+                            weapon = off;
+                        }
+
+                        if (weapon.isEmpty()) {
+                            return;
+                        }
+
+                        reload(player, weapon);
                     });
                 }
         );
@@ -132,8 +135,6 @@ public class CryoPulse extends Gun {
 
         int ammo = getAmmo(stack);
 
-        // AMMO CHECK
-
         if (ammo <= 0) {
 
             if (!world.isClient) {
@@ -152,8 +153,6 @@ public class CryoPulse extends Gun {
 
             return TypedActionResult.fail(stack);
         }
-
-        // COOLDOWN CHECK
 
         if (user.getItemCooldownManager().isCoolingDown(this)) {
             return TypedActionResult.fail(stack);
@@ -186,11 +185,7 @@ public class CryoPulse extends Gun {
                 BEAM_COLOR
         );
 
-        // DECREASE AMMO
-
         decrementAmmo(stack);
-
-        // SHOOT SOUND
 
         world.playSound(
                 null,
@@ -234,13 +229,9 @@ public class CryoPulse extends Gun {
             return false;
         }
 
-        // ALREADY FULL
-
         if (getAmmo(stack) >= MAX_AMMO) {
             return false;
         }
-
-        // RELOAD COOLDOWN
 
         if (player.getItemCooldownManager()
                 .isCoolingDown(stack.getItem())) {
@@ -249,9 +240,9 @@ public class CryoPulse extends Gun {
 
         // MATERIAL CHECK
 
-        if (!player.getAbilities().creativeMode) {
+        PlayerInventory inventory = player.getInventory();
 
-            PlayerInventory inventory = player.getInventory();
+        if (!player.getAbilities().creativeMode) {
 
             if (countItem(inventory, Items.IRON_INGOT) < 1) {
                 return false;
@@ -366,6 +357,7 @@ public class CryoPulse extends Gun {
 
         if (!stack.hasNbt()
                 || !stack.getNbt().contains(AMMO_KEY)) {
+
             return MAX_AMMO;
         }
 
@@ -427,15 +419,10 @@ public class CryoPulse extends Gun {
         );
 
         tooltip.add(Text.of("Jキー: リロード"));
-
         tooltip.add(Text.of("しゃがむ: スコープ"));
-
         tooltip.add(Text.of("右クリック: 射撃"));
-
         tooltip.add(Text.of("ダメージ: " + DAMAGE));
-
         tooltip.add(Text.of("クールダウン: 5秒"));
-
         tooltip.add(Text.of("スコープ倍率: ×" + SCOPE_ZOOM));
 
         tooltip.add(
