@@ -6,7 +6,7 @@ import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import com.sakalti.sakaplus.enchant.ModEnchantments;
 import com.sakalti.sakaplus.attribute.ModAttributes;
 import com.sakalti.sakaplus.item.CatalystItems;
-import com.sakalti.sakaplus.item.KruziRifle;
+import com.sakalti.sakaplus.item.*;
 import com.sakalti.sakaplus.item.Fighter;
 import com.sakalti.sakaplus.tinco.item.ModItems5;
 import com.sakalti.sakaplus.effect.ModEffects;
