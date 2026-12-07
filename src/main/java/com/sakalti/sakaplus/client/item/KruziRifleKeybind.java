@@ -3,6 +3,8 @@ package com.sakalti.sakaplus.client.item;
 
 import com.sakalti.sakaplus.item.KruziRifle;
 import com.sakalti.sakaplus.item.Fighter;
+import com.sakalti.sakaplus.item.CryoPulse;
+import com.sakalti.sakaplus.item.LockOn;
 
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
@@ -42,6 +44,7 @@ public class KruziRifleKeybind {
                 }
 
                 // MAIN HAND
+
                 if (client.player.getMainHandStack().getItem()
                         instanceof KruziRifle) {
 
@@ -58,9 +61,25 @@ public class KruziRifleKeybind {
                             PacketByteBufs.empty()
                     );
 
+                } else if (client.player.getMainHandStack().getItem()
+                        instanceof CryoPulse) {
+
+                    ClientPlayNetworking.send(
+                            CryoPulse.RELOAD_PACKET,
+                            PacketByteBufs.empty()
+                    );
+
+                } else if (client.player.getMainHandStack().getItem()
+                        instanceof LockOn) {
+
+                    ClientPlayNetworking.send(
+                            LockOn.RELOAD_PACKET,
+                            PacketByteBufs.empty()
+                    );
                 }
 
                 // OFF HAND
+
                 else if (client.player.getOffHandStack().getItem()
                         instanceof KruziRifle) {
 
@@ -74,6 +93,22 @@ public class KruziRifleKeybind {
 
                     ClientPlayNetworking.send(
                             Fighter.RELOAD_PACKET,
+                            PacketByteBufs.empty()
+                    );
+
+                } else if (client.player.getOffHandStack().getItem()
+                        instanceof CryoPulse) {
+
+                    ClientPlayNetworking.send(
+                            CryoPulse.RELOAD_PACKET,
+                            PacketByteBufs.empty()
+                    );
+
+                } else if (client.player.getOffHandStack().getItem()
+                        instanceof LockOn) {
+
+                    ClientPlayNetworking.send(
+                            LockOn.RELOAD_PACKET,
                             PacketByteBufs.empty()
                     );
                 }
