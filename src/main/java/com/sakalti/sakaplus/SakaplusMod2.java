@@ -48,6 +48,8 @@ public class SakaplusMod2 implements ModInitializer {
         // Items
         CatalystItems.registerCatalysts();
         Weapons.registerItems();
+        CryoPulse.registerServer();
+        LockOn.registerServer();
         ModItems.register();
         ModItems5.register();
 
