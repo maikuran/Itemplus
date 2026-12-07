@@ -30,7 +30,7 @@ public class ModItems {
     public static final Item DANSITE_BOW = new DansiteBowItem(new Item.Settings().group(ModTabs.STARTER_AND_KRUZIVILIM_TAB));
     public static final Item VOLCANIC_BOW = new VolcanicBow(new Item.Settings().group(ModTabs.VOLCANOS_TAB));
     public static final Item LOCK_ON = new LockOn(new Item.Settings().group(ModTabs.VOLCANOS_TAB));
-    public static final Item CRYO_PULSE　= new CryoPulse(new Item.Settings().group(ModTabs.CYROVILIM_TAB));
+    public static final Item CRYO_PULSE = new CryoPulse(new Item.Settings().group(ModTabs.CYROVILIM_TAB));
     public static final Item FORCIS = new Forcis(new Item.Settings().group(ModTabs.STARTER_AND_KRUZIVILIM_TAB));
     public static final Item ICY_BOW = new IcyBow(new Item.Settings().group(ModTabs.CYROVILIM_TAB));
     public static final Item PHOSPHORE = new Phosphore(new Item.Settings().group(ModTabs.VOLCANOS_TAB));
