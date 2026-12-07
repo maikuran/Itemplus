@@ -39,7 +39,7 @@ public class LockOn extends Gun {
 
     public static final int COOLDOWN_TICKS = 20;
 
-    public static final int RELOAD_COOLDOWN = 20;
+    public static final int RELOAD_COOLDOWN = 67;
 
     public static final int MAX_AMMO = 3;
 
