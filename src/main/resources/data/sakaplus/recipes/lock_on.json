@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GGB",
+    "PBW",
+    " PS"
+  ],
+  "key": {
+    "B": { "item": "sakaplus:sulfur_ingot" },
+    "G": { "item": "sakaplus:pyronium_ingot" },
+    "P": { "item": "sakaplus:phosphorus" },
+    "W": { "item": "minecraft:gunpowder" },
+    "S": { "item": "minecraft:magma_cream" }
+  },
+  "result": {
+    "item": "sakaplus:lock_on",
+    "count": 1
+  }
+}
