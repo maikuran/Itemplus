@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BBB",
+    "GGG",
+    "WWS"
+  ],
+  "key": {
+    "B": { "item": "minecraft:netherite_ingot" },
+    "G": { "item": "sakaplus:cryocrystal" },
+    "W": { "item": "minecraft:gunpowder" },
+    "S": { "item": "minecraft:nether_star" }
+  },
+  "result": {
+    "item": "sakaplus:cryo_pulse",
+    "count": 1
+  }
+}
