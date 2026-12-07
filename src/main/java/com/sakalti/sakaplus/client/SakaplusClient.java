@@ -38,6 +38,9 @@ public class SakaplusClient implements ClientModInitializer {
         GunRecoil.register();
         FighterScopeOverlay.register(ModItems.FIGHTER);
         KruziRifleScopeOverlay.register(ModItems.KRUZI_RIFLE);
+        CryoPulseScopeOverlay.register(ModItems.CRYO_PULSE);
+
+        LockOnScopeOverlay.register(ModItems.LOCK_ON);
         SkillUI.registerClientNetworking();
         KruziRifleKeybind.register();
         new ParalyzeHandler().onInitializeClient();
