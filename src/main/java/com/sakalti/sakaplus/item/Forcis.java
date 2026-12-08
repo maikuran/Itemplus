@@ -28,8 +28,8 @@ public class Forcis extends Gun {
     private static final int MAX_AMMO = 7;
     private static final int MAX_DURABILITY = 201;
 
-    private static final float BEAM_DAMAGE = 5.25F;
-    private static final float BEAM_SPEED = 2.5F;
+    private static final float BEAM_DAMAGE = 5.75F;
+    private static final float BEAM_SPEED = 2.4F;
     private static final int BEAM_COLOR = 0xAAAAAA;
 
     // SPREAD ANGLES
