@@ -30,7 +30,7 @@ public class VolcShot extends Gun {
     private static final int MAX_AMMO = 8;
     private static final int MAX_DURABILITY = 1000;
 
-    private static final float BEAM_DAMAGE = 18.0F;
+    private static final float BEAM_DAMAGE = 22.25F;
     private static final float BEAM_SPEED = 2.5F;
     private static final int BEAM_COLOR = 0xFF8C20;
 
