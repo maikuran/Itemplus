@@ -28,7 +28,7 @@ public class Phosphore extends Gun {
     private static final int MAX_AMMO = 9;
     private static final int MAX_DURABILITY = 840;
 
-    private static final float BEAM_DAMAGE = 9.5F;
+    private static final float BEAM_DAMAGE = 12.0F;
     private static final float BEAM_SPEED = 2.5F;
     private static final int BEAM_COLOR = 0xFF8C20;
 
