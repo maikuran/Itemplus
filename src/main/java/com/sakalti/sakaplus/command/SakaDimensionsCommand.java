@@ -2,14 +2,16 @@
 package com.sakalti.sakaplus.command;
 
 import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+
 import com.sakalti.sakaplus.dimension.SakaplusDimensions;
 import com.sakalti.sakaplus.sound.SakaplusSounds;
 import com.sakalti.sakaplus.registry.ModItems;
 
 import net.minecraft.item.Item;
 import net.minecraft.item.Items;
+import net.minecraft.particle.ParticleEffect;
 import net.minecraft.particle.ParticleTypes;
-import net.minecraft.server.command.CommandDispatcher;
 import net.minecraft.server.command.CommandManager;
 import net.minecraft.server.command.ServerCommandSource;
 import net.minecraft.server.network.ServerPlayerEntity;
@@ -17,9 +19,9 @@ import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.text.Text;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.registry.RegistryKey;
 import net.minecraft.world.Heightmap;
 import net.minecraft.world.World;
-import net.minecraft.util.registry.RegistryKey;
 
 public class SakaDimensionsCommand {
 
@@ -32,21 +34,17 @@ public class SakaDimensionsCommand {
         dispatcher.register(CommandManager.literal("sakaplus")
             .requires(source -> source.hasPermissionLevel(0))
             .then(dimension("kruzivilim", SakaplusDimensions.KRUZIVILIM_DIMENSION_KEY,
-                Items.NETHERITE_INGOT, 3, KRUZIVILIM_TAG,
-                "§6クルジヴィリムへ移動しました。"))
+                Items.NETHERITE_INGOT, 3, KRUZIVILIM_TAG, "§6クルジヴィリムへ移動しました。"))
             .then(dimension("cryovilim", SakaplusDimensions.CRYOVILIM_DIMENSION_KEY,
-                ModItems.PYRONIUM_INGOT, 24, CRYOVILIM_TAG,
-                "§bクライオヴィリムへ移動しました。"))
+                ModItems.PYRONIUM_INGOT, 24, CRYOVILIM_TAG, "§bクライオヴィリムへ移動しました。"))
             .then(dimension("volcanos", SakaplusDimensions.VOLCANOS_DIMENSION_KEY,
-                ModItems.CRYOCRYSTAL, 21, VOLCANOS_TAG,
-                "§6火山世界 Volcanos へ移動しました。"))
+                ModItems.CRYOCRYSTAL, 21, VOLCANOS_TAG, "§6火山世界 Volcanos へ移動しました。"))
             .then(dimension("darkenlands", SakaplusDimensions.DARKENLANDS_DIMENSION_KEY,
-                ModItems.ROSITE_INGOT, 18, DARKENLANDS_TAG,
-                "§5Darkenlands へ移動しました。"))
+                ModItems.ROSITE_INGOT, 18, DARKENLANDS_TAG, "§5Darkenlands へ移動しました。"))
         );
     }
 
-    private static net.minecraft.server.command.CommandManager.LiteralArgumentBuilder<ServerCommandSource> dimension(
+    private static LiteralArgumentBuilder<ServerCommandSource> dimension(
             String name, RegistryKey<World> dimension, Item item, int required,
             String tag, String message) {
 
@@ -61,11 +59,8 @@ public class SakaDimensionsCommand {
     private static int teleport(
             ServerCommandSource source,
             RegistryKey<World> targetDimension,
-            Item item,
-            int required,
-            String tag,
-            String message,
-            boolean firstVisitCheck) {
+            Item item, int required, String tag,
+            String message, boolean firstVisitCheck) {
 
         ServerPlayerEntity player;
 
@@ -109,9 +104,7 @@ public class SakaDimensionsCommand {
             pos.getX(), pos.getZ()
         );
 
-        if (y <= targetWorld.getBottomY()) {
-            y = pos.getY();
-        }
+        if (y <= targetWorld.getBottomY()) y = pos.getY();
 
         player.teleport(
             targetWorld, pos.getX(), y, pos.getZ(),
@@ -125,20 +118,16 @@ public class SakaDimensionsCommand {
     }
 
     private static void playEffect(
-            ServerWorld world,
-            ServerPlayerEntity player,
-            net.minecraft.particle.ParticleEffect particle,
-            float pitch) {
+            ServerWorld world, ServerPlayerEntity player,
+            ParticleEffect particle, float pitch) {
 
         world.playSound(
             null, player.getX(), player.getY(), player.getZ(),
-            SakaplusSounds.StaffUse,
-            SoundCategory.PLAYERS, 1.0F, pitch
+            SakaplusSounds.StaffUse, SoundCategory.PLAYERS, 1.0F, pitch
         );
 
         world.spawnParticles(
-            particle,
-            player.getX(), player.getY() + 1.0D, player.getZ(),
+            particle, player.getX(), player.getY() + 1.0D, player.getZ(),
             30, 0.5D, 0.5D, 0.5D, 0.5D
         );
     }
