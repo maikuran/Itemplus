@@ -29,7 +29,11 @@ public class SakaplusSounds {
     // Kryoson
     public static final SoundEvent KryosonAmbient = register("kryoson_ambient");
     public static final SoundEvent KryosonHurt = register("kryoson_hurt");
-    public static final SoundEvent KryosonDeath = register("kryoson_death");
+    public static final SoundEvent KryosonDeath = register("kryoson_death")
+
+    public static final SoundEvent DarkAmbient = register("dark_ambient");
+    public static final SoundEvent DarkHurt = register("dark_hurt");
+    public static final SoundEvent DarkDeath = register("dark_death");
 
     // Arse
     public static final SoundEvent ArseAmbient = register("arse_ambient");
