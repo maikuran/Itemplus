@@ -89,6 +89,7 @@ public class SakaplusClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities333.VOLCANIC_KING, VolcanicKingRenderer::new);
         EntityRendererRegistry.register(ModEntities333.BUSHBEAST, BushBeastRenderer::new);
         EntityRendererRegistry.register(ModEntities333.XXENA, XxenaRenderer::new);
+        EntityRendererRegistry.register(ModEntities333.SOULEN, SoulenRenderer::new);
         EntityRendererRegistry.register(ModEntities333.CRYOFREEZER, CryofreezerRenderer::new);
         EntityRendererRegistry.register(ModEntities333.CRYOMAGE, CryomageRenderer::new);
         EntityRendererRegistry.register(ModEntities333.CRYOWARRIOR, CryowarriorRenderer::new);
@@ -140,6 +141,7 @@ public class SakaplusClient implements ClientModInitializer {
         registerLayer(VolcanicKingRenderer.MODEL_LAYER, VolcanicKingModel::getTexturedModelData);
         registerLayer(QuartzehRenderer.MODEL_LAYER, QuartzehModel::getTexturedModelData);
         registerLayer(SulfanRenderer.MODEL_LAYER, SulfanModel::getTexturedModelData);
+        registerLayer(SoulenRenderer.MODEL_LAYER, SoulenModel::getTexturedModelData);
     }
 
     private void registerLayer(EntityModelLayer layer, EntityModelLayerRegistry.TexturedModelDataProvider provider) {
