@@ -140,17 +140,17 @@ public class SoulenEntity extends HostileEntity implements RangedAttackMob {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return SakaplusSounds.KryosonAmbient;
+        return SakaplusSounds.DarkAmbient;
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return SakaplusSounds.KryosonHurt;
+        return SakaplusSounds.DarkHurt;
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SakaplusSounds.KryosonDeath;
+        return SakaplusSounds.DarkDeath;
     }
 
     // Navigation
