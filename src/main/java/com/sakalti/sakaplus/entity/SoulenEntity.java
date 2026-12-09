@@ -1,8 +1,6 @@
 
 package com.sakalti.sakaplus.entity;
 
-import java.util.EnumSet;
-
 import com.sakalti.sakaplus.sound.SakaplusSounds;
 
 import net.minecraft.entity.Entity;
@@ -11,8 +9,10 @@ import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.ai.control.FlightMoveControl;
 import net.minecraft.entity.ai.goal.ActiveTargetGoal;
 import net.minecraft.entity.ai.goal.Goal;
+import net.minecraft.entity.ai.goal.RangedAttackGoal;
 import net.minecraft.entity.ai.pathing.BirdNavigation;
 import net.minecraft.entity.ai.pathing.EntityNavigation;
+import net.minecraft.entity.ai.mob.RangedAttackMob;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.damage.DamageSource;
@@ -24,7 +24,9 @@ import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.Heightmap;
 import net.minecraft.world.World;
 
-public class SoulenEntity extends HostileEntity {
+import java.util.EnumSet;
+
+public class SoulenEntity extends HostileEntity implements RangedAttackMob {
 
     private static final int BEAM_INTERVAL = 16;
     private static final double BEAM_RANGE = 24.0D;
@@ -32,14 +34,9 @@ public class SoulenEntity extends HostileEntity {
 
     private static final double MIN_FLIGHT_HEIGHT = 16.0D;
     private static final double MAX_FLIGHT_HEIGHT = 24.0D;
-
     private static final double IDEAL_FLIGHT_HEIGHT = 20.0D;
 
-    private int beamCooldown = 10;
     private int flightUpdateCooldown = 0;
-    private int strafeCooldown = 0;
-
-    private double flightTargetY;
 
     public SoulenEntity(
             EntityType<? extends SoulenEntity> type,
@@ -51,8 +48,6 @@ public class SoulenEntity extends HostileEntity {
         this.setNoGravity(true);
 
         this.experiencePoints = 10;
-
-        this.flightTargetY = this.getY();
     }
 
     public static DefaultAttributeContainer.Builder createAttributes() {
@@ -68,7 +63,24 @@ public class SoulenEntity extends HostileEntity {
     @Override
     protected void initGoals() {
 
-        // プレイヤーを積極的に狙う
+        // 遠距離攻撃
+        this.goalSelector.add(
+                1,
+                new RangedAttackGoal(
+                        this,
+                        1.0D,
+                        BEAM_INTERVAL,
+                        (float) BEAM_RANGE
+                )
+        );
+
+        // 飛行・追跡
+        this.goalSelector.add(
+                2,
+                new SoulenFlightGoal(this)
+        );
+
+        // プレイヤーをターゲット
         this.targetSelector.add(
                 1,
                 new ActiveTargetGoal<>(
@@ -81,7 +93,7 @@ public class SoulenEntity extends HostileEntity {
                 )
         );
 
-        // 敵対モブも攻撃対象
+        // 敵対モブもターゲット
         this.targetSelector.add(
                 2,
                 new ActiveTargetGoal<>(
@@ -91,19 +103,37 @@ public class SoulenEntity extends HostileEntity {
                         true,
                         false,
                         entity -> entity != this
-                )
+        ));
+    }
+
+    // Ranged Attack
+
+    @Override
+    public void attack(LivingEntity target, float pullProgress) {
+
+        if (this.getWorld().isClient
+                || target == null
+                || !target.isAlive()) {
+            return;
+        }
+
+        if (this.squaredDistanceTo(target)
+                > BEAM_RANGE * BEAM_RANGE) {
+            return;
+        }
+
+        this.getLookControl().lookAt(
+                target,
+                30.0F,
+                30.0F
         );
 
-        // 常時飛行・高度維持・追跡・回避
-        this.goalSelector.add(
-                1,
-                new SoulenFlightGoal(this)
-        );
-
-        // 遠距離ビーム
-        this.goalSelector.add(
-                2,
-                new SoulenBeamGoal(this)
+        BeamAttack.shootAt(
+                this,
+                target,
+                4.0F,
+                16.0F,
+                BEAM_COLOR
         );
     }
 
@@ -161,16 +191,8 @@ public class SoulenEntity extends HostileEntity {
             return;
         }
 
-        if (beamCooldown > 0) {
-            beamCooldown--;
-        }
-
         if (flightUpdateCooldown > 0) {
             flightUpdateCooldown--;
-        }
-
-        if (strafeCooldown > 0) {
-            strafeCooldown--;
         }
     }
 
@@ -194,27 +216,6 @@ public class SoulenEntity extends HostileEntity {
         return false;
     }
 
-    // Gray beam
-
-    private void fireGrayBeam(LivingEntity target) {
-
-        if (this.getWorld().isClient
-                || target == null
-                || !target.isAlive()) {
-            return;
-        }
-
-        BeamAttack.shootAt(
-                this,
-                target,
-                4.0F,
-                16.0F,
-                BEAM_COLOR
-        );
-
-        beamCooldown = BEAM_INTERVAL;
-    }
-
     // Flight Goal
 
     private static class SoulenFlightGoal extends Goal {
@@ -229,11 +230,10 @@ public class SoulenEntity extends HostileEntity {
         private SoulenFlightGoal(SoulenEntity mob) {
             this.mob = mob;
 
+            // LOOKを制御しない。
+            // RangedAttackGoalの照準を邪魔しないため。
             this.setControls(
-                    EnumSet.of(
-                            Goal.Control.MOVE,
-                            Goal.Control.LOOK
-                    )
+                    EnumSet.of(Goal.Control.MOVE)
             );
         }
 
@@ -250,7 +250,8 @@ public class SoulenEntity extends HostileEntity {
         @Override
         public void start() {
             this.moveCooldown = 0;
-            this.orbitDirection = mob.random.nextBoolean() ? 1 : -1;
+            this.orbitDirection =
+                    mob.random.nextBoolean() ? 1 : -1;
         }
 
         @Override
@@ -262,12 +263,10 @@ public class SoulenEntity extends HostileEntity {
                 moveCooldown--;
             }
 
-            // 地形の表面を基準に高度を計算
             double groundY = mob.getGroundY();
 
             double currentHeight = mob.getY() - groundY;
 
-            // 16～24ブロックの飛行高度
             double desiredHeight = IDEAL_FLIGHT_HEIGHT;
 
             if (currentHeight < MIN_FLIGHT_HEIGHT) {
@@ -278,18 +277,10 @@ public class SoulenEntity extends HostileEntity {
 
             double desiredY = groundY + desiredHeight;
 
-            // ターゲットがいる場合は空中から追跡
             if (target != null && target.isAlive()) {
-
-                mob.getLookControl().lookAt(
-                        target,
-                        30.0F,
-                        30.0F
-                );
 
                 double distance = mob.distanceTo(target);
 
-                // 近づきすぎず、遠距離から周回する
                 orbitDistance = distance < 9.0D
                         ? 13.0D
                         : distance > 20.0D
@@ -310,7 +301,6 @@ public class SoulenEntity extends HostileEntity {
                     dx /= length;
                     dz /= length;
 
-                    // 円を描くように飛行
                     double sideX = -dz * orbitDirection;
                     double sideZ = dx * orbitDirection;
 
@@ -324,7 +314,6 @@ public class SoulenEntity extends HostileEntity {
                             + dz * orbitDistance
                             + sideZ * 5.0D;
 
-                    // ターゲットが高い場所にいても地上基準の高度を優先
                     mob.getMoveControl().moveTo(
                             destinationX,
                             desiredY,
@@ -341,14 +330,13 @@ public class SoulenEntity extends HostileEntity {
 
             } else {
 
-                // ターゲットがいない場合も飛行を続ける
                 if (moveCooldown <= 0) {
 
-                    double angle = mob.random.nextDouble()
-                            * Math.PI * 2.0D;
+                    double angle =
+                            mob.random.nextDouble() * Math.PI * 2.0D;
 
-                    double radius = 8.0D
-                            + mob.random.nextDouble() * 10.0D;
+                    double radius =
+                            8.0D + mob.random.nextDouble() * 10.0D;
 
                     double destinationX =
                             mob.getX() + Math.cos(angle) * radius;
@@ -367,7 +355,7 @@ public class SoulenEntity extends HostileEntity {
                 }
             }
 
-            // 高度が外れた場合は即座に補正
+            // 高度補正
             if (currentHeight < MIN_FLIGHT_HEIGHT - 1.0D
                     || currentHeight > MAX_FLIGHT_HEIGHT + 1.0D) {
 
@@ -377,66 +365,6 @@ public class SoulenEntity extends HostileEntity {
                         mob.getZ(),
                         1.2D
                 );
-            }
-        }
-    }
-
-    // Beam Goal
-
-    private static class SoulenBeamGoal extends Goal {
-
-        private final SoulenEntity mob;
-
-        private SoulenBeamGoal(SoulenEntity mob) {
-            this.mob = mob;
-
-            this.setControls(
-                    EnumSet.of(Goal.Control.LOOK)
-            );
-        }
-
-        @Override
-        public boolean canStart() {
-
-            LivingEntity target = mob.getTarget();
-
-            return target != null
-                    && target.isAlive()
-                    && mob.squaredDistanceTo(target)
-                    <= BEAM_RANGE * BEAM_RANGE;
-        }
-
-        @Override
-        public boolean shouldContinue() {
-
-            LivingEntity target = mob.getTarget();
-
-            return target != null
-                    && target.isAlive()
-                    && mob.squaredDistanceTo(target)
-                    <= BEAM_RANGE * BEAM_RANGE;
-        }
-
-        @Override
-        public void tick() {
-
-            LivingEntity target = mob.getTarget();
-
-            if (target == null || !target.isAlive()) {
-                return;
-            }
-
-            mob.getLookControl().lookAt(
-                    target,
-                    30.0F,
-                    30.0F
-            );
-
-            if (mob.beamCooldown <= 0
-                    && mob.squaredDistanceTo(target)
-                    <= BEAM_RANGE * BEAM_RANGE) {
-
-                mob.fireGrayBeam(target);
             }
         }
     }
