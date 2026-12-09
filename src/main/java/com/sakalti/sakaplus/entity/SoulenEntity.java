@@ -1,18 +1,20 @@
 
 package com.sakalti.sakaplus.entity;
 
+import java.util.EnumSet;
+
 import com.sakalti.sakaplus.sound.SakaplusSounds;
 
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.ai.RangedAttackMob;
 import net.minecraft.entity.ai.control.FlightMoveControl;
 import net.minecraft.entity.ai.goal.ActiveTargetGoal;
 import net.minecraft.entity.ai.goal.Goal;
-import net.minecraft.entity.ai.goal.RangedAttackGoal;
+import net.minecraft.entity.ai.goal.ProjectileAttackGoal;
 import net.minecraft.entity.ai.pathing.BirdNavigation;
 import net.minecraft.entity.ai.pathing.EntityNavigation;
-import net.minecraft.entity.ai.mob.RangedAttackMob;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.damage.DamageSource;
@@ -24,8 +26,6 @@ import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.Heightmap;
 import net.minecraft.world.World;
 
-import java.util.EnumSet;
-
 public class SoulenEntity extends HostileEntity implements RangedAttackMob {
 
     private static final int BEAM_INTERVAL = 16;
@@ -35,8 +35,6 @@ public class SoulenEntity extends HostileEntity implements RangedAttackMob {
     private static final double MIN_FLIGHT_HEIGHT = 16.0D;
     private static final double MAX_FLIGHT_HEIGHT = 24.0D;
     private static final double IDEAL_FLIGHT_HEIGHT = 20.0D;
-
-    private int flightUpdateCooldown = 0;
 
     public SoulenEntity(
             EntityType<? extends SoulenEntity> type,
@@ -63,10 +61,10 @@ public class SoulenEntity extends HostileEntity implements RangedAttackMob {
     @Override
     protected void initGoals() {
 
-        // 遠距離攻撃
+        // 標準遠距離攻撃Goal
         this.goalSelector.add(
                 1,
-                new RangedAttackGoal(
+                new ProjectileAttackGoal(
                         this,
                         1.0D,
                         BEAM_INTERVAL,
@@ -74,7 +72,7 @@ public class SoulenEntity extends HostileEntity implements RangedAttackMob {
                 )
         );
 
-        // 飛行・追跡
+        // 飛行Goal
         this.goalSelector.add(
                 2,
                 new SoulenFlightGoal(this)
@@ -103,10 +101,11 @@ public class SoulenEntity extends HostileEntity implements RangedAttackMob {
                         true,
                         false,
                         entity -> entity != this
-        ));
+                )
+        );
     }
 
-    // Ranged Attack
+    // RangedAttackMob
 
     @Override
     public void attack(LivingEntity target, float pullProgress) {
@@ -184,16 +183,7 @@ public class SoulenEntity extends HostileEntity implements RangedAttackMob {
     @Override
     public void tick() {
         super.tick();
-
         this.setNoGravity(true);
-
-        if (this.getWorld().isClient) {
-            return;
-        }
-
-        if (flightUpdateCooldown > 0) {
-            flightUpdateCooldown--;
-        }
     }
 
     // Ground height
@@ -230,8 +220,7 @@ public class SoulenEntity extends HostileEntity implements RangedAttackMob {
         private SoulenFlightGoal(SoulenEntity mob) {
             this.mob = mob;
 
-            // LOOKを制御しない。
-            // RangedAttackGoalの照準を邪魔しないため。
+            // LOOKは攻撃Goalに任せる
             this.setControls(
                     EnumSet.of(Goal.Control.MOVE)
             );
