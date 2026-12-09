@@ -1,0 +1,11 @@
+{
+  "type": "sakaplus:darkenlands",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "sakaplus:darkenlands_noise",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "sakaplus:darkenlands_biome"
+    }
+  }
+}
