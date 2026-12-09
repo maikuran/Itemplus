@@ -41,6 +41,11 @@ public final class ModBlocks2 {
         return new FabricItemSettings().group(ModTabs.VOLCANOS_TAB);
     }
 
+    // Darkenlands creative tab
+    private static Item.Settings darkenlands() {
+        return new FabricItemSettings().group(ModTabs.DARKENLANDS_TAB);
+    }
+
     private static Block reg(String n, Block b) {
         return register(n, b, normal());
     }
@@ -51,6 +56,10 @@ public final class ModBlocks2 {
 
     private static Block regVolcanos(String n, Block b) {
         return register(n, b, volcanic());
+    }
+
+    private static Block regDarkenlands(String n, Block b) {
+        return register(n, b, darkenlands());
     }
 
     // ==========================================
@@ -66,8 +75,6 @@ public final class ModBlocks2 {
             .strength(h, r).sounds(BlockSoundGroup.WOOD);
     }
 
-    // Darkenlands stone
-    // Slightly harder than Kruzi Stone (2, 6)
     private static AbstractBlock.Settings darkenStone() {
         return AbstractBlock.Settings.of(Material.STONE)
             .strength(3.0f, 8.0f)
@@ -92,6 +99,22 @@ public final class ModBlocks2 {
 
     private static Block wall(String n, AbstractBlock.Settings s) {
         return reg(n, new WallBlock(s));
+    }
+
+    // Darkenlands building blocks
+    private static Block darkenStairs(String n, Block b) {
+        return regDarkenlands(n, new StairsBlock(
+            b.getDefaultState(),
+            AbstractBlock.Settings.copy(b)
+        ));
+    }
+
+    private static Block darkenSlab(String n, AbstractBlock.Settings s) {
+        return regDarkenlands(n, new SlabBlock(s));
+    }
+
+    private static Block darkenWall(String n, AbstractBlock.Settings s) {
+        return regDarkenlands(n, new WallBlock(s));
     }
 
     // ==========================================
@@ -308,7 +331,6 @@ public final class ModBlocks2 {
 
     // ==========================================
     // Kruzivilim weeds
-    // No collision and can survive on any block.
     // ==========================================
 
     public static class KruzivilimWeedBlock extends PlantBlock {
@@ -363,48 +385,39 @@ public final class ModBlocks2 {
 
     // ==========================================
     // Darkenlands blocks
+    // All Darkenlands block items use DARKENLANDS_TAB
     // ==========================================
 
-    // Main Darkenlands stone
-    // Hardness: 3.0 / Resistance: 8.0
     public static final Block DARKEN_STONE =
-        reg("darken_stone", new Block(darkenStone()));
+        regDarkenlands("darken_stone", new Block(darkenStone()));
 
-    // Darkenlands bricks
     public static final Block DARKEN_BRICKS =
-        reg("darken_bricks", new Block(darkenStone()));
+        regDarkenlands("darken_bricks", new Block(darkenStone()));
 
-    // Darkenlands grass / plains surface
     public static final Block DARKEN_GRASS =
-        reg("darken_grass", new Block(
+        regDarkenlands("darken_grass", new Block(
             AbstractBlock.Settings.of(Material.SOIL)
                 .strength(0.8f, 2.0f)
                 .sounds(BlockSoundGroup.GRAVEL)
         ));
 
-    // Darken stone stairs
     public static final Block DARKEN_STONE_STAIRS =
-        stairs("darken_stone_stairs", DARKEN_STONE);
+        darkenStairs("darken_stone_stairs", DARKEN_STONE);
 
-    // Darken stone slab
     public static final Block DARKEN_STONE_SLAB =
-        slab("darken_stone_slab", AbstractBlock.Settings.copy(DARKEN_STONE));
+        darkenSlab("darken_stone_slab", AbstractBlock.Settings.copy(DARKEN_STONE));
 
-    // Darken stone wall
     public static final Block DARKEN_STONE_WALL =
-        wall("darken_stone_wall", AbstractBlock.Settings.copy(DARKEN_STONE));
+        darkenWall("darken_stone_wall", AbstractBlock.Settings.copy(DARKEN_STONE));
 
-    // Darken brick stairs
     public static final Block DARKEN_BRICK_STAIRS =
-        stairs("darken_brick_stairs", DARKEN_BRICKS);
+        darkenStairs("darken_brick_stairs", DARKEN_BRICKS);
 
-    // Darken brick slab
     public static final Block DARKEN_BRICK_SLAB =
-        slab("darken_brick_slab", AbstractBlock.Settings.copy(DARKEN_BRICKS));
+        darkenSlab("darken_brick_slab", AbstractBlock.Settings.copy(DARKEN_BRICKS));
 
-    // Darken brick wall
     public static final Block DARKEN_BRICK_WALL =
-        wall("darken_brick_wall", AbstractBlock.Settings.copy(DARKEN_BRICKS));
+        darkenWall("darken_brick_wall", AbstractBlock.Settings.copy(DARKEN_BRICKS));
 
     // ==========================================
     // Registration entry point
