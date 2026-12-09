@@ -66,6 +66,25 @@
       "sakaplus:kruziant_death"
     ]
   },
+  "darken_ambient": {
+    "subtitle": "subtitles.sakaplus.darken_ambient",
+    "sounds": [
+      "sakaplus:darken_ambient1",
+      "sakaplus:darken_ambient2"
+    ]
+  },
+  "darken_hurt": {
+    "subtitle": "subtitles.sakaplus.darken_hurt",
+    "sounds": [
+      "sakaplus:darken_hurt"
+    ]
+  },
+  "darken_death": {
+    "subtitle": "subtitles.sakaplus.darken_death",
+    "sounds": [
+      "sakaplus:darken_death"
+    ]
+  },
   "goblin_ambient": {
     "subtitle": "subtitles.sakaplus.goblin_ambient",
     "sounds": [
