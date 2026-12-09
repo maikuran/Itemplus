@@ -12,6 +12,11 @@ public class ModTabs {
         new Identifier("sakaplus", "starter_and_kruzivilim"),
         () -> new ItemStack(ModItems.RAW_PYRONIUM)
     );
+    public static final ItemGroup DARKENLANDS_TAB = FabricItemGroupBuilder.build(
+        new Identifier("sakaplus", "darkenlands"),
+        () -> new ItemStack(ModItems.SULFUR_INGOT)
+    );
+
 
     // 新設：Cyrovilim タブ (アイコン: アイスグレートブレード)
     public static final ItemGroup CYROVILIM_TAB = FabricItemGroupBuilder.build(
