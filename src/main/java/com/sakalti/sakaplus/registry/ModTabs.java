@@ -14,7 +14,7 @@ public class ModTabs {
     );
     public static final ItemGroup DARKENLANDS_TAB = FabricItemGroupBuilder.build(
         new Identifier("sakaplus", "darkenlands"),
-        () -> new ItemStack(ModItems.ROSITE_INGOT)
+        () -> new ItemStack(ModItems.DARK_POWDER)
     );
 
 
