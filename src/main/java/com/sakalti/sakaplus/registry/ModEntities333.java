@@ -4,6 +4,7 @@ package com.sakalti.sakaplus.registry;
 import java.util.function.Predicate;
 
 import com.sakalti.sakaplus.entity.*;
+import com.sakalti.sakaplus.entity.darkenlands.*;
 
 import net.fabricmc.fabric.api.biome.v1.*;
 import net.fabricmc.fabric.api.object.builder.v1.entity.*;
@@ -55,6 +56,8 @@ public class ModEntities333 {
 
     public static final EntityType<VolcanicKingEntity> VOLCANIC_KING =
             registerEntity("volcanic_king", SpawnGroup.MONSTER, VolcanicKingEntity::new, 2.0F, 2.0F);
+    public static final EntityType<CommeleEntity> COMMELE =
+            registerEntity("commele", SpawnGroup.MONSTER, CommeleEntity::new, 1.2F, 0.6F);
 
     public static final EntityType<KuloogieEntity> KULOOGIE =
             registerEntity("kuloogie", SpawnGroup.MONSTER, KuloogieEntity::new, 0.8F, 1.2F);
@@ -197,6 +200,8 @@ public class ModEntities333 {
             registerSpawnEgg("soulen_spawn_egg", SOULEN, 0x222222, 0x808080, ModTabs.DARKENLANDS_TAB);
     public static final Item STALKER_SPAWN_EGG =
             registerSpawnEgg("stalker_spawn_egg", STALKER, 0x666666, 0x808080, ModTabs.DARKENLANDS_TAB);
+    public static final Item COMMELE_SPAWN_EGG =
+            registerSpawnEgg("commele_spawn_egg", COMMELE, 0x666666, 0xaaaaaa, ModTabs.DARKENLANDS_TAB);
 
 
     public static final Item KULOOGIE_SPAWN_EGG =
@@ -275,6 +280,7 @@ public class ModEntities333 {
         registerAttributes(BUSHBEAST, BushBeastEntity.createAttributes());
         registerAttributes(OGANESON, OganesonEntity.createAttributes());
         registerAttributes(NYANKO, NyankoEntity.createAttributes());
+        registerAttributes(COMMELE, CommeleEntity.createAttributes());
         registerAttributes(BATTLE_NYANKO, BattleNyankoEntity.createAttributes());
         registerAttributes(SHYRON, ShyronEntity.createAttributes());
         registerAttributes(EMBERE, EmbereEntity.createAttributes());
