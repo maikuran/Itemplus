@@ -1,5 +1,5 @@
 
-package com.sakalti.sakaplus.entity;
+package com.sakalti.sakaplus.entity.darkenlands;
 
 import java.util.EnumSet;
 import java.util.Comparator;
