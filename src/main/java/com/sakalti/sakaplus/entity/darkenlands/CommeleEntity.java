@@ -1,9 +1,15 @@
 
-package com.sakalti.sakaplus.entity.darkenlands;
+package com.sakalti.sakaplus.entity;
+
+import java.util.EnumSet;
+import java.util.Comparator;
+
+import com.sakalti.sakaplus.sound.SakaplusSounds;
 
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.ai.goal.ActiveTargetGoal;
+import net.minecraft.entity.ai.goal.Goal;
 import net.minecraft.entity.ai.goal.LookAroundGoal;
 import net.minecraft.entity.ai.goal.LookAtEntityGoal;
 import net.minecraft.entity.ai.goal.MeleeAttackGoal;
@@ -17,7 +23,7 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.sound.SoundEvent;
 import net.minecraft.world.World;
 
-import com.sakalti.sakaplus.sound.SakaplusSounds;
+import java.util.List;
 
 public class CommeleEntity extends HostileEntity {
 
@@ -38,7 +44,7 @@ public class CommeleEntity extends HostileEntity {
                 new MeleeAttackGoal(this, 0.8D, false)
         );
 
-        // 移動
+        // 歩行
         this.goalSelector.add(
                 2,
                 new WanderAroundFarGoal(this, 0.8D)
@@ -71,18 +77,10 @@ public class CommeleEntity extends HostileEntity {
                 new RevengeGoal(this)
         );
 
-        // 他のCommeleとターゲットを共有して集団攻撃
+        // 仲間のCommeleとターゲットを共有
         this.targetSelector.add(
                 3,
-                new ActiveTargetGoal<>(
-                        this,
-                        CommeleEntity.class,
-                        10,
-                        true,
-                        false,
-                        target -> target.getTarget() != null
-                                && target.getTarget().isAlive()
-                )
+                new ShareCommeleTargetGoal(this)
         );
 
         // 敵対Mob以外も攻撃対象にする
@@ -99,6 +97,73 @@ public class CommeleEntity extends HostileEntity {
                                 && !(target instanceof CommeleEntity)
                 )
         );
+    }
+
+    /**
+     * 近くのCommeleが攻撃している相手を共有するGoal
+     */
+    private static class ShareCommeleTargetGoal extends Goal {
+
+        private final CommeleEntity commele;
+        private LivingEntity sharedTarget;
+
+        public ShareCommeleTargetGoal(CommeleEntity commele) {
+            this.commele = commele;
+            this.setControls(EnumSet.of(Control.TARGET));
+        }
+
+        @Override
+        public boolean canStart() {
+
+            if (this.commele.getTarget() != null
+                    && this.commele.getTarget().isAlive()) {
+                return false;
+            }
+
+            List<CommeleEntity> allies =
+                    this.commele.world.getEntitiesByClass(
+                            CommeleEntity.class,
+                            this.commele.getBoundingBox().expand(16.0D),
+                            ally ->
+                                    ally != this.commele
+                                    && ally.isAlive()
+                                    && ally.getTarget() != null
+                                    && ally.getTarget().isAlive()
+                    );
+
+            CommeleEntity ally = allies.stream()
+                    .min(Comparator.comparingDouble(
+                            this.commele::squaredDistanceTo
+                    ))
+                    .orElse(null);
+
+            if (ally == null) {
+                return false;
+            }
+
+            this.sharedTarget = ally.getTarget();
+
+            return this.sharedTarget != null
+                    && this.sharedTarget.isAlive()
+                    && this.commele.canTarget(this.sharedTarget);
+        }
+
+        @Override
+        public boolean shouldContinue() {
+            return this.sharedTarget != null
+                    && this.sharedTarget.isAlive()
+                    && this.commele.getTarget() == this.sharedTarget;
+        }
+
+        @Override
+        public void start() {
+            this.commele.setTarget(this.sharedTarget);
+        }
+
+        @Override
+        public void stop() {
+            this.sharedTarget = null;
+        }
     }
 
     @Override
