@@ -100,6 +100,7 @@ public class SakaplusClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities333.GOBLIN, GoblinRenderer::new);
         EntityRendererRegistry.register(ModEntities333.CRYOPTERYX, CryopteryxRenderer::new);
         EntityRendererRegistry.register(ModEntities333.KULOOGIE, KuloogieRenderer::new);
+        EntityRendererRegistry.register(ModEntities333.STALKER, StalkerRenderer::new);
         EntityRendererRegistry.register(ModEntities333.QUARTZEH, QuartzehRenderer::new);
         EntityRendererRegistry.register(ModEntities333.KUR_BRUTE, KurBruteRenderer::new);
         EntityRendererRegistry.register(ModEntities333.WARPERDUN, WarperdunRenderer::new);
@@ -130,6 +131,7 @@ public class SakaplusClient implements ClientModInitializer {
         registerLayer(CryopteryxRenderer.MODEL_LAYER, CryopteryxModel::getTexturedModelData);
         registerLayer(ShyronRenderer.MODEL_LAYER, ShyronModel::getTexturedModelData);
         registerLayer(EmbereRenderer.MODEL_LAYER, EmbereModel::getTexturedModelData);
+        registerLayer(StalkerRenderer.MODEL_LAYER, StalkerModel::getTexturedModelData);
         registerLayer(XxenaRenderer.MODEL_LAYER, XxenaModel::getTexturedModelData);
         registerLayer(ArseRenderer.MODEL_LAYER, ArseModel::getTexturedModelData);
         registerLayer(KryosonRenderer.MODEL_LAYER, KryosonModel::getTexturedModelData);
