@@ -130,8 +130,8 @@ public class SoulenEntity extends HostileEntity implements RangedAttackMob {
         BeamAttack.shootAt(
                 this,
                 target,
+                3.0F,
                 4.0F,
-                16.0F,
                 BEAM_COLOR
         );
     }
