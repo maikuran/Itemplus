@@ -59,6 +59,7 @@ public class ModItems {
     public static final Item ROSITE_PICKAXE = new PickaxeItem(ModToolMaterials.ROSITE, -2, -2.8F, new Item.Settings().group(ModTabs.STARTER_AND_KRUZIVILIM_TAB));
 
     public static final Item SULFUR_INGOT = new Item(new Item.Settings().group(ModTabs.VOLCANOS_TAB));
+    public static final Item DARK_POWDER = new Item(new Item.Settings().group(ModTabs.DARKENLANDS_TAB));
     public static final Item SULFUR_SWORD = new SwordItem(ModToolMaterials.SULFUR, 0, -2.4F, new Item.Settings().group(ModTabs.VOLCANOS_TAB));
     public static final Item SULFUR_PICKAXE = new PickaxeItem(ModToolMaterials.SULFUR, -2, -2.8F, new Item.Settings().group(ModTabs.VOLCANOS_TAB));
 
@@ -144,6 +145,7 @@ public class ModItems {
         registerItem("dandelite_pickaxe", DANDELITE_PICKAXE);
         registerItem("sulfur_ingot", SULFUR_INGOT);
         registerItem("cryo_cannon", CRYO_CANNON);
+        registerItem("dark_powder", DARK_POWDER);
         registerItem("fighter", FIGHTER);
         registerItem("igniter", IGNITER);
         registerItem("volc_shot", VOLC_SHOT);
