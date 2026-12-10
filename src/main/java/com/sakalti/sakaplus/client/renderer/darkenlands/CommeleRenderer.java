@@ -1,7 +1,7 @@
 
 package com.sakalti.sakaplus.client.renderer.darkenlands;
 
-import com.sakalti.sakaplus.entity.CommeleEntity;
+import com.sakalti.sakaplus.entity.darkenlands.CommeleEntity;
 import com.sakalti.sakaplus.client.model.darkenlands.CommeleModel;
 
 import net.minecraft.client.render.entity.EntityRendererFactory;
