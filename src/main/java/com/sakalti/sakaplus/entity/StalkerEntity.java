@@ -84,19 +84,19 @@ public class StalkerEntity extends HostileEntity {
     }
     @Override
     protected SoundEvent getAmbientSound() {
-        return SakaplusSounds.BeastAmbient;
+        return SakaplusSounds.DarkAmbient;
     }
     public boolean isFireImmune() {
       return true;
     }
     @Override
     protected SoundEvent getHurtSound(net.minecraft.entity.damage.DamageSource source) {
-        return SakaplusSounds.BeastHurt;
+        return SakaplusSounds.DarkHurt;
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SakaplusSounds.BeastDeath;
+        return SakaplusSounds.DarkDeath;
     }
     public static DefaultAttributeContainer.Builder createAttributes() {
         return MobEntity.createMobAttributes()
