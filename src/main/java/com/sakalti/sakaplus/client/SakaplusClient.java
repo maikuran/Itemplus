@@ -2,9 +2,11 @@
 package com.sakalti.sakaplus.client;
 
 import com.sakalti.sakaplus.client.model.*;
+import com.sakalti.sakaplus.client.model.darkenlands.*;
 import com.sakalti.sakaplus.client.item.*;
 import com.sakalti.sakaplus.effect.*;
 import com.sakalti.sakaplus.client.renderer.*;
+import com.sakalti.sakaplus.client.renderer.darkenlands.*;
 import com.sakalti.sakaplus.registry.ModBeamEntities;
 import com.sakalti.sakaplus.registry.ModEntities333;
 import com.sakalti.sakaplus.registry.ModItems;
@@ -87,6 +89,7 @@ public class SakaplusClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities333.ARSE, ArseRenderer::new);
         EntityRendererRegistry.register(ModEntities333.EMBERE, EmbereRenderer::new);
         EntityRendererRegistry.register(ModEntities333.VOLCANIC_KING, VolcanicKingRenderer::new);
+        EntityRendererRegistry.register(ModEntities333.COMMELE, CommeleRenderer::new);
         EntityRendererRegistry.register(ModEntities333.BUSHBEAST, BushBeastRenderer::new);
         EntityRendererRegistry.register(ModEntities333.XXENA, XxenaRenderer::new);
         EntityRendererRegistry.register(ModEntities333.SOULEN, SoulenRenderer::new);
@@ -121,6 +124,7 @@ public class SakaplusClient implements ClientModInitializer {
         registerLayer(WarperdunRenderer.MODEL_LAYER, WarperdunModel::getTexturedModelData);
         registerLayer(KruziAntRenderer.MODEL_LAYER, KruziAntModel::getTexturedModelData);
         registerLayer(NyankoRenderer.MODEL_LAYER, NyankoModel::getTexturedModelData);
+        registerLayer(CommeleRenderer.MODEL_LAYER, CommeleModel::getTexturedModelData);
         registerLayer(BattleNyankoRenderer.MODEL_LAYER, BattleNyankoModel::getTexturedModelData);
         registerLayer(OganesonRenderer.MODEL_LAYER, OganesonModel::getTexturedModelData);
         registerLayer(CryofreezerRenderer.MODEL_LAYER, CryofreezerModel::getTexturedModelData);
