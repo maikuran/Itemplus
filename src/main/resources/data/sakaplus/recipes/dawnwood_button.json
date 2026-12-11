@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "sakaplus:dawnwood_planks"
+    }
+  ],
+  "result": {
+    "item": "sakaplus:dawnwood_button"
+  }
+}

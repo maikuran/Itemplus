@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "sakaplus:dawnwood_planks"
+    }
+  },
+  "result": {
+    "item": "sakaplus:dawnwood_slab",
+    "count": 6
+  }
+}
