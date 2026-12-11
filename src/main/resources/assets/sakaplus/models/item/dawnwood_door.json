@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "sakaplus:block/dawnwood_door_bottom"
+    "layer0": "sakaplus:item/dawnwood_door"
   }
 }
