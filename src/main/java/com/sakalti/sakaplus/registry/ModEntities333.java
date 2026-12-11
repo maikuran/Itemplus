@@ -57,7 +57,7 @@ public class ModEntities333 {
     public static final EntityType<VolcanicKingEntity> VOLCANIC_KING =
             registerEntity("volcanic_king", SpawnGroup.MONSTER, VolcanicKingEntity::new, 2.0F, 2.0F);
     public static final EntityType<CommeleEntity> COMMELE =
-            registerEntity("commele", SpawnGroup.MONSTER, CommeleEntity::new, 1.2F, 0.6F);
+            registerEntity("commele", SpawnGroup.MONSTER, CommeleEntity::new, 0.6F, 1.2F);
 
     public static final EntityType<KuloogieEntity> KULOOGIE =
             registerEntity("kuloogie", SpawnGroup.MONSTER, KuloogieEntity::new, 0.8F, 1.2F);
