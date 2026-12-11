@@ -2,7 +2,6 @@
 {
   "multipart": [
     {
-      "when": {},
       "apply": {
         "model": "sakaplus:block/greeny_fence_post"
       }
