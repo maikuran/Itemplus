@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "sakaplus:block/dawnwood_stripped_log",
+    "end": "sakaplus:block/dawnwood_log_top"
+  }
+}
