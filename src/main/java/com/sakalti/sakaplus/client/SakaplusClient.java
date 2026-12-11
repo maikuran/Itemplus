@@ -1,4 +1,3 @@
-
 package com.sakalti.sakaplus.client;
 
 import com.sakalti.sakaplus.client.model.*;
@@ -7,9 +6,7 @@ import com.sakalti.sakaplus.client.item.*;
 import com.sakalti.sakaplus.effect.*;
 import com.sakalti.sakaplus.client.renderer.*;
 import com.sakalti.sakaplus.client.renderer.darkenlands.*;
-import com.sakalti.sakaplus.registry.ModBeamEntities;
-import com.sakalti.sakaplus.registry.ModEntities333;
-import com.sakalti.sakaplus.registry.ModItems;
+import com.sakalti.sakaplus.registry.*;
 import com.sakalti.sakaplus.block.ModBlocks2;
 import com.sakalti.sakaplus.player.skill.SkillUI;
 
@@ -19,14 +16,16 @@ import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.object.builder.v1.client.model.FabricModelPredicateProviderRegistry;
 
+import net.minecraft.block.Block;
 import net.minecraft.client.render.RenderLayer;
 import net.minecraft.client.render.entity.model.EntityModelLayer;
-import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.ai.RangedAttackMob;
 import net.minecraft.item.*;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.registry.Registry;
 
 public class SakaplusClient implements ClientModInitializer {
+
     @Override
     public void onInitializeClient() {
         registerClientSystems();
@@ -41,7 +40,6 @@ public class SakaplusClient implements ClientModInitializer {
         FighterScopeOverlay.register(ModItems.FIGHTER);
         KruziRifleScopeOverlay.register(ModItems.KRUZI_RIFLE);
         CryoPulseScopeOverlay.register(ModItems.CRYO_PULSE);
-
         LockOnScopeOverlay.register(ModItems.LOCK_ON);
         SkillUI.registerClientNetworking();
         KruziRifleKeybind.register();
@@ -53,6 +51,7 @@ public class SakaplusClient implements ClientModInitializer {
     private void registerAllBowPredicates() {
         for (Item item : Registry.ITEM) {
             if (!(item instanceof BowItem)) continue;
+
             Identifier itemId = Registry.ITEM.getId(item);
             if (itemId == null || "minecraft".equals(itemId.getNamespace())) continue;
 
@@ -65,6 +64,7 @@ public class SakaplusClient implements ClientModInitializer {
                 (stack, world, entity, seed) -> {
                     if (entity == null || !entity.isUsingItem()
                         || !ItemStack.areEqual(entity.getActiveItem(), stack)) return 0.0F;
+
                     int elapsed = stack.getMaxUseTime() - entity.getItemUseTimeLeft();
                     return BowItem.getPullProgress(elapsed);
                 });
@@ -72,12 +72,26 @@ public class SakaplusClient implements ClientModInitializer {
     }
 
     private void registerBlockRenderLayers() {
-        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks2.GREENY_LEAVES, RenderLayer.getCutout());
-        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks2.GREENY_SAPLING, RenderLayer.getCutout());
-        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks2.GREENY_DOOR, RenderLayer.getCutout());
-        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks2.GREENY_TRAPDOOR, RenderLayer.getCutout());
-        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks2.KRUB, RenderLayer.getCutout());
-        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks2.KROVE, RenderLayer.getCutout());
+        registerCutout(
+            ModBlocks2.GREENY_LEAVES,
+            ModBlocks2.GREENY_SAPLING,
+            ModBlocks2.GREENY_DOOR,
+            ModBlocks2.GREENY_TRAPDOOR,
+
+            ModBlocks2.DAWNWOOD_LEAVES,
+            ModBlocks2.DAWNWOOD_SAPLING,
+            ModBlocks2.DAWNWOOD_DOOR,
+            ModBlocks2.DAWNWOOD_TRAPDOOR,
+
+            ModBlocks2.KRUB,
+            ModBlocks2.KROVE
+        );
+    }
+
+    private void registerCutout(Block... blocks) {
+        for (Block block : blocks) {
+            BlockRenderLayerMap.INSTANCE.putBlock(block, RenderLayer.getCutout());
+        }
     }
 
     private void registerEntityRenderers() {
@@ -127,12 +141,14 @@ public class SakaplusClient implements ClientModInitializer {
         registerLayer(CommeleRenderer.MODEL_LAYER, CommeleModel::getTexturedModelData);
         registerLayer(BattleNyankoRenderer.MODEL_LAYER, BattleNyankoModel::getTexturedModelData);
         registerLayer(OganesonRenderer.MODEL_LAYER, OganesonModel::getTexturedModelData);
+
         registerLayer(CryofreezerRenderer.MODEL_LAYER, CryofreezerModel::getTexturedModelData);
         registerLayer(CryomageRenderer.MODEL_LAYER, CryoHumanoidModel::getTexturedModelData);
         registerLayer(CryowarriorRenderer.MODEL_LAYER, CryoHumanoidModel::getTexturedModelData);
         registerLayer(CryobeastRenderer.MODEL_LAYER, CryobeastModel::getTexturedModelData);
         registerLayer(CryoSnakeRenderer.MODEL_LAYER, CryoSnakeModel::getTexturedModelData);
         registerLayer(CryopteryxRenderer.MODEL_LAYER, CryopteryxModel::getTexturedModelData);
+
         registerLayer(ShyronRenderer.MODEL_LAYER, ShyronModel::getTexturedModelData);
         registerLayer(EmbereRenderer.MODEL_LAYER, EmbereModel::getTexturedModelData);
         registerLayer(StalkerRenderer.MODEL_LAYER, StalkerModel::getTexturedModelData);
@@ -143,6 +159,7 @@ public class SakaplusClient implements ClientModInitializer {
         registerLayer(PeridotehRenderer.MODEL_LAYER, PeridotehModel::getTexturedModelData);
         registerLayer(GoblinRenderer.MODEL_LAYER, GoblinModel::getTexturedModelData);
         registerLayer(SavannuRenderer.MODEL_LAYER, SavannuModel::getTexturedModelData);
+
         registerLayer(LongKnifeRenderer.LAYER, LongKnifeModel::getTexturedModelData);
         registerLayer(VolcanicKingRenderer.MODEL_LAYER, VolcanicKingModel::getTexturedModelData);
         registerLayer(QuartzehRenderer.MODEL_LAYER, QuartzehModel::getTexturedModelData);
@@ -150,7 +167,10 @@ public class SakaplusClient implements ClientModInitializer {
         registerLayer(SoulenRenderer.MODEL_LAYER, SoulenModel::getTexturedModelData);
     }
 
-    private void registerLayer(EntityModelLayer layer, EntityModelLayerRegistry.TexturedModelDataProvider provider) {
+    private void registerLayer(
+        EntityModelLayer layer,
+        EntityModelLayerRegistry.TexturedModelDataProvider provider
+    ) {
         EntityModelLayerRegistry.registerModelLayer(layer, provider);
     }
 }
