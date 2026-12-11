@@ -4,6 +4,10 @@
     "sakaplus:greeny_log",
     "sakaplus:greeny_wood",
     "sakaplus:stripped_greeny_log",
-    "sakaplus:stripped_greeny_wood"
+    "sakaplus:stripped_greeny_wood",
+    "sakaplus:dawnwood_log",
+    "sakaplus:dawnwood_wood",
+    "sakaplus:stripped_dawnwood_log",
+    "sakaplus:stripped_dawnwood_wood"
   ]
 }
