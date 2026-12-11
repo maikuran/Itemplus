@@ -1,3 +1,4 @@
+
 {
   "variants": {
     "half=lower,facing=north,hinge=left,open=false": {
@@ -14,7 +15,7 @@
     },
     "half=lower,facing=north,hinge=right,open=true": {
       "model": "sakaplus:block/dawnwood_door_bottom_right_open",
-      "y": 450
+      "y": 90
     },
     "half=lower,facing=south,hinge=left,open=false": {
       "model": "sakaplus:block/dawnwood_door_bottom_left",
@@ -33,16 +34,13 @@
       "y": 270
     },
     "half=lower,facing=east,hinge=left,open=false": {
-      "model": "sakaplus:block/dawnwood_door_bottom_left",
-      "y": 0
+      "model": "sakaplus:block/dawnwood_door_bottom_left"
     },
     "half=lower,facing=east,hinge=left,open=true": {
-      "model": "sakaplus:block/dawnwood_door_bottom_left_open",
-      "y": 0
+      "model": "sakaplus:block/dawnwood_door_bottom_left_open"
     },
     "half=lower,facing=east,hinge=right,open=false": {
-      "model": "sakaplus:block/dawnwood_door_bottom_right",
-      "y": 0
+      "model": "sakaplus:block/dawnwood_door_bottom_right"
     },
     "half=lower,facing=east,hinge=right,open=true": {
       "model": "sakaplus:block/dawnwood_door_bottom_right_open",
@@ -61,8 +59,7 @@
       "y": 180
     },
     "half=lower,facing=west,hinge=right,open=true": {
-      "model": "sakaplus:block/dawnwood_door_bottom_right_open",
-      "y": 360
+      "model": "sakaplus:block/dawnwood_door_bottom_right_open"
     },
     "half=upper,facing=north,hinge=left,open=false": {
       "model": "sakaplus:block/dawnwood_door_top_left",
@@ -78,7 +75,7 @@
     },
     "half=upper,facing=north,hinge=right,open=true": {
       "model": "sakaplus:block/dawnwood_door_top_right_open",
-      "y": 450
+      "y": 90
     },
     "half=upper,facing=south,hinge=left,open=false": {
       "model": "sakaplus:block/dawnwood_door_top_left",
@@ -97,16 +94,13 @@
       "y": 270
     },
     "half=upper,facing=east,hinge=left,open=false": {
-      "model": "sakaplus:block/dawnwood_door_top_left",
-      "y": 0
+      "model": "sakaplus:block/dawnwood_door_top_left"
     },
     "half=upper,facing=east,hinge=left,open=true": {
-      "model": "sakaplus:block/dawnwood_door_top_left_open",
-      "y": 0
+      "model": "sakaplus:block/dawnwood_door_top_left_open"
     },
     "half=upper,facing=east,hinge=right,open=false": {
-      "model": "sakaplus:block/dawnwood_door_top_right",
-      "y": 0
+      "model": "sakaplus:block/dawnwood_door_top_right"
     },
     "half=upper,facing=east,hinge=right,open=true": {
       "model": "sakaplus:block/dawnwood_door_top_right_open",
@@ -125,8 +119,7 @@
       "y": 180
     },
     "half=upper,facing=west,hinge=right,open=true": {
-      "model": "sakaplus:block/dawnwood_door_top_right_open",
-      "y": 360
+      "model": "sakaplus:block/dawnwood_door_top_right_open"
     }
   }
 }
