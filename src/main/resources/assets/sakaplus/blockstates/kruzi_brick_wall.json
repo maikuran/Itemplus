@@ -1,9 +1,7 @@
+
 {
   "multipart": [
     {
-      "when": {
-        "up": "true"
-      },
       "apply": {
         "model": "sakaplus:block/kruzi_brick_wall_post"
       }
