@@ -2,7 +2,6 @@
 {
   "multipart": [
     {
-      "when": {},
       "apply": {
         "model": "sakaplus:block/dawnwood_fence_post"
       }
