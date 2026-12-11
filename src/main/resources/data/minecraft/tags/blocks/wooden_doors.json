@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "sakaplus:greeny_door"
+    "sakaplus:greeny_door",
+    "sakaplus:dawnwood_door"
   ]
 }
