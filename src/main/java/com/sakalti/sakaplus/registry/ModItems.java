@@ -58,10 +58,13 @@ public class ModItems {
     public static final Item ROSITE_SWORD = new SwordItem(ModToolMaterials.ROSITE, 0, -2.4F, new Item.Settings().group(ModTabs.STARTER_AND_KRUZIVILIM_TAB));
     public static final Item ROSITE_PICKAXE = new PickaxeItem(ModToolMaterials.ROSITE, -2, -2.8F, new Item.Settings().group(ModTabs.STARTER_AND_KRUZIVILIM_TAB));
 
-    public static final Item SULFUR_INGOT = new Item(new Item.Settings().group(ModTabs.VOLCANOS_TAB));
+    public static final Item SULFUR_INGOT = new Item(new Item.Settings().group(ModTabs.VOLCANOS_TAB);
+    public static final Item VOIDSTONE_INGOT = new Item(new Item.Settings().group(ModTabs.DARKENLANDS_TAB));
     public static final Item DARK_POWDER = new Item(new Item.Settings().group(ModTabs.DARKENLANDS_TAB));
     public static final Item SULFUR_SWORD = new SwordItem(ModToolMaterials.SULFUR, 0, -2.4F, new Item.Settings().group(ModTabs.VOLCANOS_TAB));
     public static final Item SULFUR_PICKAXE = new PickaxeItem(ModToolMaterials.SULFUR, -2, -2.8F, new Item.Settings().group(ModTabs.VOLCANOS_TAB));
+    public static final Item VOIDSTONE_SWORD = new SwordItem(ModToolMaterials.VOIDSTONE, 0, -2.4F, new Item.Settings().group(ModTabs.DARKENLANDS_TAB));
+    public static final Item VOIDSTONE_PICKAXE = new PickaxeItem(ModToolMaterials.VOIDSTONE, -2, -2.8F, new Item.Settings().group(ModTabs.DARKENLANDS_TAB));
 
     public static final Item PYRONIUM_HELMET = new ArmorItem(ModArmorMaterials.PYRONIUM, EquipmentSlot.HEAD, new Item.Settings().group(ModTabs.STARTER_AND_KRUZIVILIM_TAB));
     public static final Item PYRONIUM_CHESTPLATE = new ArmorItem(ModArmorMaterials.PYRONIUM, EquipmentSlot.CHEST, new Item.Settings().group(ModTabs.STARTER_AND_KRUZIVILIM_TAB));
@@ -163,6 +166,9 @@ public class ModItems {
         registerItem("rosite_ingot", ROSITE_INGOT);
         registerItem("rosite_sword", ROSITE_SWORD);
         registerItem("rosite_pickaxe", ROSITE_PICKAXE);
+        registerItem("voidstone_ingot", VOIDSTONE_INGOT);
+        registerItem("voidstone_sword", VOIDSTONE_SWORD);
+        registerItem("voidstone_pickaxe", VOIDSTONE_PICKAXE);
         registerItem("infernal_helmet", INFERNAL_HELMET);
         registerItem("infernal_chestplate", INFERNAL_CHESTPLATE);
         registerItem("infernal_leggings", INFERNAL_LEGGINGS);
