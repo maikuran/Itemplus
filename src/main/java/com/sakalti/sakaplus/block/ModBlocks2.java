@@ -83,7 +83,8 @@ public static final Block ROSITE_BLOCK=reg("rosite_block",new Block(AbstractBloc
 
 public static final Block SULFUR_ORE=regVolcanos("sulfur_ore",new Block(stone(5,6.5f).requiresTool()));
 public static final Block SULFUR_BLOCK=regVolcanos("sulfur_block",new Block(AbstractBlock.Settings.of(Material.METAL).strength(9,12.5f).requiresTool().sounds(BlockSoundGroup.METAL)));
-
+public static final Block VOIDSTONE_ORE=regDarkenlands("voidstone_ore",new Block(stone(6,7.5f).requiresTool()));
+public static final Block VOIDSTONE_BLOCK=regDarkenlands("voidstone_block",new Block(AbstractBlock.Settings.of(Material.METAL).strength(10.5,14.5f).requiresTool().sounds(BlockSoundGroup.METAL)));
 public static final Block KRUZI_GRASS=reg("kruzi_grass",new Block(AbstractBlock.Settings.of(Material.SOIL).strength(0.6f)));
 public static final Block KRUZI_GRASS_STAIRS=stairs("kruzi_grass_stairs",KRUZI_GRASS);
 public static final Block KRUZI_GRASS_SLAB=slab("kruzi_grass_slab",AbstractBlock.Settings.copy(KRUZI_GRASS));
