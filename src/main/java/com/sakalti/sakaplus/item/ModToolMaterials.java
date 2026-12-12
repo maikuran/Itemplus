@@ -13,6 +13,8 @@ public enum ModToolMaterials implements ToolMaterial {
 
     SULFUR(4, 1171, 19.0F, 16.0F, 10,
             () -> Ingredient.ofItems(ModItems.SULFUR_INGOT)),
+    VOIDSTONE(4, 2210, 12.0F, 11.5F, 10,
+            () -> Ingredient.ofItems(ModItems.VOIDSTONE_INGOT)),
 
     DANDELITE(3, 400, 5.5F, 5.5F, 12,
             () -> Ingredient.ofItems(ModItems.DANDELITE_INGOT)),
