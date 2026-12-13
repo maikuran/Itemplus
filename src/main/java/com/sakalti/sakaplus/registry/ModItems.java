@@ -38,6 +38,7 @@ public class ModItems {
     public static final Item CRYO_RIFLE = new CryoRifle(new Item.Settings().group(ModTabs.CYROVILIM_TAB));
     public static final Item CRYOSHOT = new Cryoshot(new Item.Settings().group(ModTabs.CYROVILIM_TAB));
     public static final Item CRYO_CANNON = new Cryocannon(new Item.Settings().group(ModTabs.CYROVILIM_TAB));
+    public static final Item VOID_BLASTER = new VoidBlaster(new Item.Settings().group(ModTabs.DARKENLANDS_TAB));
     public static final Item KRUZI_RIFLE = new KruziRifle(new Item.Settings().group(ModTabs.STARTER_AND_KRUZIVILIM_TAB));
     public static final Item LEATHERGRIP = new Leathergrip(new Item.Settings().group(ModTabs.STARTER_AND_KRUZIVILIM_TAB));
     public static final Item CANNON = new Cannon(new Item.Settings().group(ModTabs.STARTER_AND_KRUZIVILIM_TAB));
@@ -162,6 +163,7 @@ public class ModItems {
         registerItem("peridotshot", PERIDOTSHOT);
         registerItem("volcanic_bow", VOLCANIC_BOW);
         registerItem("cannon", CANNON);
+        registerItem("void_blaster", VOID_BLASTER);
         registerItem("sulfur_pickaxe", SULFUR_PICKAXE);
         registerItem("rosite_ingot", ROSITE_INGOT);
         registerItem("rosite_sword", ROSITE_SWORD);
