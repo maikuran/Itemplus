@@ -7,6 +7,7 @@ import net.minecraft.util.registry.Registry;
 
 public class Weapons {
     public static final Item LIGHTNING_STINGER = new LightningStinger();
+    public static final Item SHADOW_SWORD = new ShadowSword();
     public static final Item LIGHTNING_SPARK = new LightningSpark();
     public static final Item PHOSPHORUS_SWORD = new PhosphorusSword();
     public static final Item ICE_GREATBLADE = new IceGreatblade();
@@ -21,6 +22,7 @@ public class Weapons {
         Registry.register(Registry.ITEM, new Identifier("sakaplus", "bone_scythe"), BONE_SCYTHE);
         Registry.register(Registry.ITEM, new Identifier("sakaplus", "ice_greatblade"), ICE_GREATBLADE);
         Registry.register(Registry.ITEM, new Identifier("sakaplus", "volcanic_greatblade"), VOLCANIC_GREATBLADE);
+        Registry.register(Registry.ITEM, new Identifier("sakaplus", "shadow_sword"), SHADOW_SWORD);
         Registry.register(Registry.ITEM, new Identifier("sakaplus", "lightning_spark"), LIGHTNING_SPARK);
     }
 }
