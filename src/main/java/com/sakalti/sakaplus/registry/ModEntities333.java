@@ -207,7 +207,7 @@ public class ModEntities333 {
     public static final Item STALKER_SPAWN_EGG =
             registerSpawnEgg("stalker_spawn_egg", STALKER, 0x666666, 0x808080, ModTabs.DARKENLANDS_TAB);
     public static final Item RISKISK_SPAWN_EGG =
-            registerSpawnEgg("riskisk_spawn_egg", RISKISK, 0xcc0000, 0x222222, ModTabs.DARKENLANDS_TAB);
+            registerSpawnEgg("riskisk_spawn_egg", RISKISK, 0x444444, 0x222222, ModTabs.DARKENLANDS_TAB);
     public static final Item BASILISK_SPAWN_EGG =
             registerSpawnEgg("basilisk_spawn_egg", BASILISK, 0x222222, 0xcccccc, ModTabs.DARKENLANDS_TAB);
     
