@@ -126,6 +126,8 @@ public class SakaplusClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities333.KRUZI_ANT, KruziAntRenderer::new);
         EntityRendererRegistry.register(ModEntities333.OGANESON, OganesonRenderer::new);
         EntityRendererRegistry.register(ModEntities333.KRYOSON, KryosonRenderer::new);
+        EntityRendererRegistry.register(ModEntities333.RISKISK, RiskiskRenderer::new);
+        EntityRendererRegistry.register(ModEntities333.BASILISK, BasiliskRenderer::new);
         EntityRendererRegistry.register(ModEntities333.PHOSPHORAN, PhosphoranRenderer::new);
         EntityRendererRegistry.register(ModEntities333.SULFAN, SulfanRenderer::new);
     }
@@ -157,6 +159,8 @@ public class SakaplusClient implements ClientModInitializer {
         registerLayer(KryosonRenderer.MODEL_LAYER, KryosonModel::getTexturedModelData);
         registerLayer(PhosphoranRenderer.MODEL_LAYER, PhosphoranModel::getTexturedModelData);
         registerLayer(PeridotehRenderer.MODEL_LAYER, PeridotehModel::getTexturedModelData);
+        registerLayer(RiskiskRenderer.MODEL_LAYER, RiskiskModel::getTexturedModelData);
+        registerLayer(BasiliskRenderer.MODEL_LAYER, BasiliskModel::getTexturedModelData);
         registerLayer(GoblinRenderer.MODEL_LAYER, GoblinModel::getTexturedModelData);
         registerLayer(SavannuRenderer.MODEL_LAYER, SavannuModel::getTexturedModelData);
 
