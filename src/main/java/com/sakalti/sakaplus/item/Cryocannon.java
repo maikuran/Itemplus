@@ -29,7 +29,7 @@ public class Cryocannon extends Gun {
     public static final int MAX_AMMO = 6;
     public static final int MAX_DURABILITY = 1000;
 
-    public static final float BEAM_DAMAGE = 11.5F;
+    public static final float BEAM_DAMAGE = 7.5F;
     public static final float BEAM_SPEED = 1.15F;
 
     public static final int BEAM_COLOR = 0x75DFFF;
