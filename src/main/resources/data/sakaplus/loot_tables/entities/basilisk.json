@@ -61,7 +61,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "sakaplus:void_blaster",
+          "name": "sakaplus:dark_blaster",
           "weight": 1
         }
       ]
