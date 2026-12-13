@@ -134,7 +134,7 @@ public class RiskiskEntity extends HostileEntity {
     public static DefaultAttributeContainer.Builder createAttributes() {
         return MobEntity.createMobAttributes()
                 .add(EntityAttributes.GENERIC_MAX_HEALTH, 68.0D)
-                .add(EntityAttributes.GENERIC_MOVEMENT_SPEED, 0.19D)
+                .add(EntityAttributes.GENERIC_MOVEMENT_SPEED, 0.29D)
                 .add(EntityAttributes.GENERIC_ARMOR, 0.0D)
                 .add(EntityAttributes.GENERIC_FOLLOW_RANGE, 25.0D)
                 .add(EntityAttributes.GENERIC_ATTACK_DAMAGE, 7.5D)
