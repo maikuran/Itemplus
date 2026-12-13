@@ -31,8 +31,8 @@ public class DarkBlaster extends Gun {
     public static final int MAX_AMMO = 7;
     public static final int MAX_DURABILITY = 890;
 
-    public static final float BEAM_DAMAGE = 6.25F;
-    public static final float BEAM_SPEED = 1.15F;
+    public static final float BEAM_DAMAGE = 24.5F;
+    public static final float BEAM_SPEED = 1.5F;
 
     public static final int BEAM_COLOR = 0x54206F;
 
@@ -49,9 +49,9 @@ public class DarkBlaster extends Gun {
     // =========================================================
 
     // Moderately strong recoil
-    public static final float RECOIL_STRENGTH = 7.5F;
-    public static final float RECOIL_RECOVERY_SPEED = 0.18F;
-    public static final float RECOIL_MAX_ANGLE = 40.0F;
+    public static final float RECOIL_STRENGTH = 9.5F;
+    public static final float RECOIL_RECOVERY_SPEED = 0.15F;
+    public static final float RECOIL_MAX_ANGLE = 50.0F;
 
     // =========================================================
     // OTHER
