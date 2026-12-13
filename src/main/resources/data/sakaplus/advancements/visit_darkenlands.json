@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "item": "sakaplus:voidstone_ingot"
+      "item": "sakaplus:dark_powder"
     },
     "title": {
       "translate": "advancement.sakaplus.visit_darkenlands.title"
@@ -9,7 +9,7 @@
     "description": {
       "translate": "advancement.sakaplus.visit_darkenlands.desc"
     },
-    "background": "sakaplus:textures/block/voidstone_block.png",
+    "background": "sakaplus:textures/block/darken_stone.png",
     "frame": "task",
     "show_toast": true,
     "announce_to_chat": true,
