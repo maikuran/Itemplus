@@ -141,6 +141,25 @@
       "sakaplus:volcanos_death"
     ]
   },
+  "riskisk_ambient": {
+    "subtitle": "subtitles.sakaplus.riskisk_ambient",
+    "sounds": [
+      "sakaplus:riskisk_ambient1",
+      "sakaplus:riskisk_ambient2"
+    ]
+  },
+  "riskisk_hurt": {
+    "subtitle": "subtitles.sakaplus.riskisk_hurt",
+    "sounds": [
+      "sakaplus:riskisk_hurt"
+    ]
+  },
+  "riskisk_death": {
+    "subtitle": "subtitles.sakaplus.riskisk_death",
+    "sounds": [
+      "sakaplus:riskisk_death"
+    ]
+  },
   "kryoson_ambient": {
     "subtitle": "subtitles.sakaplus.kryoson_ambient",
     "sounds": [
