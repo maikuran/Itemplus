@@ -3,7 +3,7 @@
   "biomes": "#sakaplus:has_structure/darkenlands",
   "step": "surface_structures",
   "terrain_adaptation": "beard_thin",
-  "start_pool": "sakaplus:dark_castle",
+  "start_pool": "sakaplus:darken_castle",
   "size": 1,
   "start_height": {
     "absolute": 0
