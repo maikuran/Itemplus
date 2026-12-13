@@ -2,6 +2,8 @@
   "replace": false,
   "values": [
     "sakaplus:rosite_ore",
-    "sakaplus:rosite_block"
+    "sakaplus:rosite_block",
+    "sakaplus:voidstone_ore",
+    "sakaplus:voidstone_block"
   ]
 }
