@@ -34,6 +34,9 @@ public class SakaplusSounds {
     public static final SoundEvent DarkAmbient = register("dark_ambient");
     public static final SoundEvent DarkHurt = register("dark_hurt");
     public static final SoundEvent DarkDeath = register("dark_death");
+    public static final SoundEvent RiskiskAmbient = register("riskisk_ambient");
+    public static final SoundEvent RiskiskHurt = register("riskisk_hurt");
+    public static final SoundEvent RiskiskDeath = register("riskisk_death");
 
     // Arse
     public static final SoundEvent ArseAmbient = register("arse_ambient");
