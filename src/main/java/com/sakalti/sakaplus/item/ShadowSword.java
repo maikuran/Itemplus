@@ -64,8 +64,8 @@ public class ShadowSword extends SwordItem {
     ) {
         target.addStatusEffect(
             new StatusEffectInstance(
-                ModEffects.CONFUSION,
-                60,
+                ModEffects.PIERCE,
+                100,
                 1
             )
         );
