@@ -58,6 +58,12 @@ public class ModEntities333 {
             registerEntity("volcanic_king", SpawnGroup.MONSTER, VolcanicKingEntity::new, 2.0F, 2.0F);
     public static final EntityType<CommeleEntity> COMMELE =
             registerEntity("commele", SpawnGroup.MONSTER, CommeleEntity::new, 0.6F, 1.8F);
+    public static final EntityType<BasiliskEntity> BASILISK =
+            registerEntity("basilisk", SpawnGroup.MONSTER, BasiliskEntity::new, 1.5F, 0.6F);
+    public static final EntityType<RiskiskEntity> RISKISK =
+            registerEntity("riskisk", SpawnGroup.MONSTER, RiskiskEntity::new, 2.0F, 0.6F);
+
+
 
     public static final EntityType<KuloogieEntity> KULOOGIE =
             registerEntity("kuloogie", SpawnGroup.MONSTER, KuloogieEntity::new, 0.8F, 1.2F);
@@ -200,6 +206,11 @@ public class ModEntities333 {
             registerSpawnEgg("soulen_spawn_egg", SOULEN, 0x222222, 0x808080, ModTabs.DARKENLANDS_TAB);
     public static final Item STALKER_SPAWN_EGG =
             registerSpawnEgg("stalker_spawn_egg", STALKER, 0x666666, 0x808080, ModTabs.DARKENLANDS_TAB);
+    public static final Item RISKISK_SPAWN_EGG =
+            registerSpawnEgg("riskisk_spawn_egg", RISKISK, 0xcc0000, 0x222222, ModTabs.DARKENLANDS_TAB);
+    public static final Item BASILISK_SPAWN_EGG =
+            registerSpawnEgg("basilisk_spawn_egg",　BASILISK, 0x222222, 0xcccccc, ModTabs.DARKENLANDS_TAB);
+    
     public static final Item COMMELE_SPAWN_EGG =
             registerSpawnEgg("commele_spawn_egg", COMMELE, 0x666666, 0xaaaaaa, ModTabs.DARKENLANDS_TAB);
 
@@ -277,6 +288,8 @@ public class ModEntities333 {
         registerAttributes(PERIDOTEH, PeridotehEntity.createAttributes());
         registerAttributes(SOULEN, SoulenEntity.createAttributes());
         registerAttributes(KRYOSON, KryosonEntity.createAttributes());
+        registerAttributes(BASILISK, BasiliskEntity.createAttributes());
+        registerAttributes(RISKISK, RiskiskEntity.createAttributes());
         registerAttributes(BUSHBEAST, BushBeastEntity.createAttributes());
         registerAttributes(OGANESON, OganesonEntity.createAttributes());
         registerAttributes(NYANKO, NyankoEntity.createAttributes());
