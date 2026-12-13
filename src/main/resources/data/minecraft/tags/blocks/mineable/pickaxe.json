@@ -3,6 +3,8 @@
   "values": [
     "sakaplus:pyronium_block",
     "sakaplus:pyronium_ore",
+    "sakaplus:voidstone_block",
+    "sakaplus:voidstone_ore",
     "sakaplus:sulfur_block",
     "sakaplus:sulfur_ore",
     "sakaplus:dandelite_block",
