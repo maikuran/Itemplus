@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "sakaplus:voidstone_ingot"
+    }
+  },
+  "result": {
+    "item": "sakaplus:voidstone_block",
+    "count": 1
+  }
+}
