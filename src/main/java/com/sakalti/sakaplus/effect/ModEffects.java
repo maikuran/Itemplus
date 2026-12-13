@@ -8,6 +8,7 @@ import com.sakalti.sakaplus.effect.*;
 
 public class ModEffects {
     public static final StatusEffect LIGHT_BLOCK = new LightBlockEffect();
+    public static final StatusEffect PIERCE = new PierceEffect();
     public static final StatusEffect IGNITE = new IgniteEffect();
     public static final StatusEffect PARALYZE = new ParalyzeEffect();
     public static final StatusEffect MUDO = new MudoStatusEffect();
@@ -51,7 +52,7 @@ public class ModEffects {
     };
 
     public static final StatusEffect[] ALL = {
-        MUDO, LIGHT_BLOCK, ADAPT, PARALYZE, CONFUSION,
+        MUDO, LIGHT_BLOCK, ADAPT, PARALYZE, CONFUSION, IGNITE, PIERCE,
         StatusEffects.SPEED,
         StatusEffects.SLOWNESS,
         StatusEffects.HASTE,
@@ -92,6 +93,7 @@ public class ModEffects {
         Registry.register(Registry.STATUS_EFFECT, new Identifier("sakaplus", "paralyze"), PARALYZE);
         Registry.register(Registry.STATUS_EFFECT, new Identifier("sakaplus", "adapt"), ADAPT);
         Registry.register(Registry.STATUS_EFFECT, new Identifier("sakaplus", "mudo"), MUDO);
+        Registry.register(Registry.STATUS_EFFECT, new Identifier("sakaplus", "pierce"), PIERCE);
         Registry.register(Registry.STATUS_EFFECT, new Identifier("sakaplus", "ignite"), IGNITE);
     }
 }
