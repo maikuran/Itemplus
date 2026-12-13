@@ -254,7 +254,7 @@ public class RiskiskModel extends SinglePartEntityModel<RiskiskEntity> {
             ModelTransform.pivot(3, 10, 2)
         );
 
-        return TexturedModelData.of(data, 128, 128);
+        return TexturedModelData.of(data, 128, 136);
     }
 
     @Override
