@@ -147,19 +147,19 @@ public class BasiliskEntity extends HostileEntity {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return SakaplusSounds.DarkAmbient;
+        return SakaplusSounds.RiskiskAmbient;
     }
 
     @Override
     protected SoundEvent getHurtSound(
             net.minecraft.entity.damage.DamageSource source
     ) {
-        return SakaplusSounds.DarkHurt;
+        return SakaplusSounds.RiskiskHurt;
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SakaplusSounds.DarkDeath;
+        return SakaplusSounds.RiskiskDeath;
     }
 
     public static DefaultAttributeContainer.Builder createAttributes() {
