@@ -209,7 +209,7 @@ public class ModEntities333 {
     public static final Item RISKISK_SPAWN_EGG =
             registerSpawnEgg("riskisk_spawn_egg", RISKISK, 0xcc0000, 0x222222, ModTabs.DARKENLANDS_TAB);
     public static final Item BASILISK_SPAWN_EGG =
-            registerSpawnEgg("basilisk_spawn_egg",　BASILISK, 0x222222, 0xcccccc, ModTabs.DARKENLANDS_TAB);
+            registerSpawnEgg("basilisk_spawn_egg", BASILISK, 0x222222, 0xcccccc, ModTabs.DARKENLANDS_TAB);
     
     public static final Item COMMELE_SPAWN_EGG =
             registerSpawnEgg("commele_spawn_egg", COMMELE, 0x666666, 0xaaaaaa, ModTabs.DARKENLANDS_TAB);
