@@ -9,7 +9,7 @@ import net.minecraft.entity.damage.DamageSource;
 public class IgniteEffect extends StatusEffect {
 
     public IgniteEffect() {
-        super(StatusEffectCategory.HARMFUL, 0xFF5500);
+        super(StatusEffectCategory.HARMFUL, 0xFF8800);
     }
 
     @Override
