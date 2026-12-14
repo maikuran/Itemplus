@@ -61,7 +61,7 @@ public class ModEntities333 {
     public static final EntityType<BasiliskEntity> BASILISK =
             registerEntity("basilisk", SpawnGroup.MONSTER, BasiliskEntity::new, 1.5F, 0.6F);
     public static final EntityType<RiskiskEntity> RISKISK =
-            registerEntity("riskisk", SpawnGroup.MONSTER, RiskiskEntity::new, 2.0F, 0.6F);
+            registerEntity("riskisk", SpawnGroup.MONSTER, RiskiskEntity::new, 0.6F, 2.0F);
 
 
 
