@@ -47,7 +47,7 @@ public class CatalystItems {
             new Item.Settings().group(ModTabs.VOLCANOS_TAB)
         );
     public static final Item VOID_STAFF =
-        new VoidStaffItem(
+        new VoidStaff(
             new Item.Settings().group(ModTabs.DARKENLANDS_TAB)
         );
 
