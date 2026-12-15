@@ -32,7 +32,6 @@ public class VoidboneEntity extends HostileEntity {
         this.experiencePoints = 8;
     }
 
-    @Override
     protected void initGoals() {
 
         // 近接攻撃
