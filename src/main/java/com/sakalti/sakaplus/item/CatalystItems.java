@@ -46,6 +46,11 @@ public class CatalystItems {
         new QuartzStaffItem(
             new Item.Settings().group(ModTabs.VOLCANOS_TAB)
         );
+    public static final Item VOID_STAFF =
+        new VoidStaffItem(
+            new Item.Settings().group(ModTabs.DARKENLANDS_TAB)
+        );
+
 
 
     public static void registerCatalysts() {
@@ -70,6 +75,7 @@ public class CatalystItems {
         register("shining_staff", SHINING_STAFF);
         register("adaptation_staff", ADAPTATION_STAFF);
         register("warper_staff", WARPER_STAFF);
+        register("void_staff", VOID_STAFF);
 
         // Cyrovilim
         register("cryogenic_staff", CRYOGENIC_STAFF);
