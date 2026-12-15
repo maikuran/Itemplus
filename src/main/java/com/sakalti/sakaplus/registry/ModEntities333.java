@@ -87,6 +87,8 @@ public class ModEntities333 {
             registerEntity("cryofreezer", SpawnGroup.MONSTER, CryofreezerEntity::new, 1.5F, 1.5F, 64, 3);
     public static final EntityType<SoulenEntity> SOULEN =
             registerEntity("soulen", SpawnGroup.MONSTER, SoulenEntity::new, 1.5F, 1.5F, 64, 3);
+    public static final EntityType<VoidboneEntity> VOIDBONE =
+            registerEntity("voidbone", SpawnGroup.MONSTER, VoidboneEntity::new, 0.6F, 1.99F, 64, 3);
 
     public static final EntityType<CryomageEntity> CRYOMAGE =
             registerEntity("cryomage", SpawnGroup.MONSTER, CryomageEntity::new, 1.5F, 1.5F, 64, 3);
@@ -217,6 +219,8 @@ public class ModEntities333 {
 
     public static final Item KULOOGIE_SPAWN_EGG =
             registerSpawnEgg("kuloogie_spawn_egg", KULOOGIE, 0x009900, 0x333333, ModTabs.STARTER_AND_KRUZIVILIM_TAB);
+    public static final Item VOIDBONE_SPAWN_EGG =
+            registerSpawnEgg("voidbone_spawn_egg", VOIDBONE, 0x220022, 0x333333, ModTabs.DARKENLANDS_TAB);
 
     public static final Item KRUZI_ANT_SPAWN_EGG =
             registerSpawnEgg("kruzi_ant_spawn_egg", KRUZI_ANT, 0xD4AF37, 0xFFD700, ModTabs.STARTER_AND_KRUZIVILIM_TAB);
@@ -281,6 +285,7 @@ public class ModEntities333 {
         registerAttributes(CRYOMAGE, CryomageEntity.createAttributes());
         registerAttributes(CRYOWARRIOR, CryowarriorEntity.createAttributes());
         registerAttributes(CRYOBEAST, CryobeastEntity.createAttributes());
+        registerAttributes(VOIDBONE, VoidboneEntity.createAttributes());
         registerAttributes(CRYOSNAKE, CryoSnakeEntity.createAttributes());
         registerAttributes(CRYOPTERYX, CryopteryxEntity.createAttributes());
         registerAttributes(STALKER, StalkerEntity.createAttributes());
