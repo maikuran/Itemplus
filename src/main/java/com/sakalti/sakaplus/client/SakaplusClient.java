@@ -1,3 +1,4 @@
+
 package com.sakalti.sakaplus.client;
 
 import com.sakalti.sakaplus.client.model.*;
@@ -51,7 +52,6 @@ public class SakaplusClient implements ClientModInitializer {
     private void registerAllBowPredicates() {
         for (Item item : Registry.ITEM) {
             if (!(item instanceof BowItem)) continue;
-
             Identifier itemId = Registry.ITEM.getId(item);
             if (itemId == null || "minecraft".equals(itemId.getNamespace())) continue;
 
@@ -64,34 +64,23 @@ public class SakaplusClient implements ClientModInitializer {
                 (stack, world, entity, seed) -> {
                     if (entity == null || !entity.isUsingItem()
                         || !ItemStack.areEqual(entity.getActiveItem(), stack)) return 0.0F;
-
-                    int elapsed = stack.getMaxUseTime() - entity.getItemUseTimeLeft();
-                    return BowItem.getPullProgress(elapsed);
+                    return BowItem.getPullProgress(stack.getMaxUseTime() - entity.getItemUseTimeLeft());
                 });
         }
     }
 
     private void registerBlockRenderLayers() {
         registerCutout(
-            ModBlocks2.GREENY_LEAVES,
-            ModBlocks2.GREENY_SAPLING,
-            ModBlocks2.GREENY_DOOR,
-            ModBlocks2.GREENY_TRAPDOOR,
-
-            ModBlocks2.DAWNWOOD_LEAVES,
-            ModBlocks2.DAWNWOOD_SAPLING,
-            ModBlocks2.DAWNWOOD_DOOR,
-            ModBlocks2.DAWNWOOD_TRAPDOOR,
-
-            ModBlocks2.KRUB,
-            ModBlocks2.KROVE
+            ModBlocks2.GREENY_LEAVES, ModBlocks2.GREENY_SAPLING,
+            ModBlocks2.GREENY_DOOR, ModBlocks2.GREENY_TRAPDOOR,
+            ModBlocks2.DAWNWOOD_LEAVES, ModBlocks2.DAWNWOOD_SAPLING,
+            ModBlocks2.DAWNWOOD_DOOR, ModBlocks2.DAWNWOOD_TRAPDOOR,
+            ModBlocks2.KRUB, ModBlocks2.KROVE
         );
     }
 
     private void registerCutout(Block... blocks) {
-        for (Block block : blocks) {
-            BlockRenderLayerMap.INSTANCE.putBlock(block, RenderLayer.getCutout());
-        }
+        for (Block block : blocks) BlockRenderLayerMap.INSTANCE.putBlock(block, RenderLayer.getCutout());
     }
 
     private void registerEntityRenderers() {
@@ -130,6 +119,7 @@ public class SakaplusClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities333.BASILISK, BasiliskRenderer::new);
         EntityRendererRegistry.register(ModEntities333.PHOSPHORAN, PhosphoranRenderer::new);
         EntityRendererRegistry.register(ModEntities333.SULFAN, SulfanRenderer::new);
+        EntityRendererRegistry.register(ModEntities333.VOIDBONE, VoidboneRenderer::new);
     }
 
     private void registerModelLayers() {
@@ -171,10 +161,7 @@ public class SakaplusClient implements ClientModInitializer {
         registerLayer(SoulenRenderer.MODEL_LAYER, SoulenModel::getTexturedModelData);
     }
 
-    private void registerLayer(
-        EntityModelLayer layer,
-        EntityModelLayerRegistry.TexturedModelDataProvider provider
-    ) {
+    private void registerLayer(EntityModelLayer layer, EntityModelLayerRegistry.TexturedModelDataProvider provider) {
         EntityModelLayerRegistry.registerModelLayer(layer, provider);
     }
 }
