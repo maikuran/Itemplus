@@ -1,15 +1,14 @@
-
 package com.sakalti.sakaplus.client.renderer.darkenlands;
 
 import com.sakalti.sakaplus.entity.darkenlands.VoidboneEntity;
 
 import net.minecraft.client.render.entity.EntityRendererFactory;
 import net.minecraft.client.render.entity.MobEntityRenderer;
+import net.minecraft.client.render.entity.model.BipedEntityModel;
 import net.minecraft.client.render.entity.model.EntityModelLayers;
-import net.minecraft.client.render.entity.model.SkeletonEntityModel;
 import net.minecraft.util.Identifier;
 
-public class VoidboneRenderer extends MobEntityRenderer<VoidboneEntity, SkeletonEntityModel<VoidboneEntity>> {
+public class VoidboneRenderer extends MobEntityRenderer<VoidboneEntity, BipedEntityModel<VoidboneEntity>> {
 
     private static final Identifier TEXTURE =
         new Identifier("sakaplus", "textures/entity/darkenlands/voidbone.png");
@@ -17,7 +16,7 @@ public class VoidboneRenderer extends MobEntityRenderer<VoidboneEntity, Skeleton
     public VoidboneRenderer(EntityRendererFactory.Context context) {
         super(
             context,
-            new SkeletonEntityModel<>(
+            new BipedEntityModel<>(
                 context.getPart(EntityModelLayers.SKELETON)
             ),
             0.5F
