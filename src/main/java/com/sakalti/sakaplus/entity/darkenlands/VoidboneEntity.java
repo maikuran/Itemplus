@@ -90,7 +90,6 @@ public class VoidboneEntity extends HostileEntity {
     }
 
     // 攻撃成功時にPIERCE IIIを6秒間付与
-    @Override
     public boolean tryAttack(LivingEntity target) {
 
         boolean successful = super.tryAttack(target);
@@ -131,9 +130,9 @@ public class VoidboneEntity extends HostileEntity {
 
     public static DefaultAttributeContainer.Builder createAttributes() {
         return MobEntity.createMobAttributes()
-                .add(EntityAttributes.GENERIC_MAX_HEALTH, 66.0D)
+                .add(EntityAttributes.GENERIC_MAX_HEALTH, 61.0D)
                 .add(EntityAttributes.GENERIC_MOVEMENT_SPEED, 0.29D)
-                .add(EntityAttributes.GENERIC_ARMOR, 0.0D)
+                .add(EntityAttributes.GENERIC_ARMOR, 4.0D)
                 .add(EntityAttributes.GENERIC_FOLLOW_RANGE, 25.0D)
                 .add(EntityAttributes.GENERIC_ATTACK_DAMAGE, 6.0D)
                 .add(EntityAttributes.GENERIC_ATTACK_SPEED, 0.8D);
